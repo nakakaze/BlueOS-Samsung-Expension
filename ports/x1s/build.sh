@@ -8,7 +8,8 @@
 #   ports/x1s/build.sh build    only build (after sync)
 #
 # Stopped halfway? Run it again: what is downloaded and compiled is kept.
-# Settings: TOP=<sources folder> (~/android/blueos), JOBS=<parallel jobs>, GAPPS=0 (no Google Play),
+# Settings: TOP=<sources folder> (~/android/blueos), JOBS=<parallel jobs>, SYNC_JOBS=<downloads at a time> (4),
+#           GAPPS=0 (no Google Play),
 #           FORCE=1 (go on although the computer looks too small),
 #           WSL_DISK=/mnt/d (the Windows drive WSL's disk is on, if it isn't C:)
 set -eo pipefail
@@ -23,7 +24,7 @@ say() { printf '\n== %s\n' "$*"; }
 die() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 too_small() { [ "$FORCE" = 1 ] && echo "WARNING: $*" || die "$* (FORCE=1 to go on anyway)"; }
 
-case "$STEP" in all|check|sync|build) ;; *) sed -n '3,15p' "$0"; exit 1 ;; esac
+case "$STEP" in all|check|sync|build) ;; *) sed -n '3,16p' "$0"; exit 1 ;; esac
 
 ram=$(awk '/^MemTotal/ {printf "%d", $2/1048576 + 0.5}' /proc/meminfo)
 swap=$(awk '/^SwapTotal/ {printf "%d", $2/1048576 + 0.5}' /proc/meminfo)
@@ -91,8 +92,10 @@ sync() {
 
     say "LineageOS 24.0 in $TOP, BlueOS from $url ($branch)"
     cd "$TOP"
-    [ -d .repo/manifests ] ||
-        repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle </dev/null
+    # Without the history (--depth=1) the download is much smaller, and a dropped connection costs less. Also switches
+    # over a folder that was started with the full history.
+    [ "$(git config -f .repo/manifests.git/config repo.depth 2>/dev/null)" = 1 ] ||
+        repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle --depth=1 </dev/null
 
     local m=.repo/local_manifests
     mkdir -p $m
@@ -115,12 +118,15 @@ XML
 XML
     fi
 
-    say "Downloading the sources (about 150 GB the first time, hours)"
-    local try
-    for try in 1 2 3 4; do
-        repo sync -c -j4 --force-sync && break
-        [ $try != 4 ] || die "repo sync failed 4 times: check the internet connection and the free disk space, then run this again"
-        echo "repo sync failed, trying again in $((try * 30)) s"; sleep $((try * 30))
+    say "Downloading the sources (hours the first time)"
+    echo "Errors like «RPC failed» or «early EOF» are dropped connections: they are tried again by themselves."
+    # What is complete stays, so every round has less to do; fewer connections at a time after a failure
+    local try jobs=${SYNC_JOBS:-4}
+    for try in 1 2 3 4 5 6 7 8; do
+        repo sync -c -j"$jobs" --force-sync --retry-fetches=3 && break
+        [ $try != 8 ] || die "the download failed 8 times. What is complete is kept: check the internet connection (VPN off, cable instead of Wi-Fi) and run this again"
+        [ "$jobs" -le 1 ] || jobs=$((jobs / 2))
+        echo "Round $try had errors. Going on in $((try * 15)) s with $jobs download(s) at a time"; sleep $((try * 15))
     done
 
     mkdir -p vendor/extra

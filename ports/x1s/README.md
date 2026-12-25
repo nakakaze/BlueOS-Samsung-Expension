@@ -97,7 +97,8 @@ git clone -b <branch> https://github.com/<owner>/<repository> ~/blueos-port
 ```
 `check` only looks at the computer. The second command does everything: LineageOS 24.0 in `~/android/blueos`, `x1s.xml`,
 `blueos-pinned.xml`, MindTheGapps, `apply-x1s-fixes.sh`, the build. If it stops, read the last lines and run it again: it
-goes on from what is there. `build.sh build` only builds; the settings are at the top of the file.
+goes on from what is there. Lines like «RPC failed» or «early EOF» are dropped connections, the script tries them again; if
+it gives up, turn off any VPN, use a cable instead of Wi-Fi, and run it with `SYNC_JOBS=1`. `build.sh build` only builds; the settings are at the top of the file.
 
 `blueos-pinned.xml` is **needed**, not optional: on LineageOS 24.0 of 2026-12-25 five patches no longer apply (two in
 SetupWizard, all three in Updater). On the pinned revisions all of them do.
