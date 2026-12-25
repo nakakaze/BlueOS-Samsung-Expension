@@ -8,13 +8,26 @@ has to be ported from older versions. BlueOS needs one change in the device tree
 | Model | This port |
 |---|---|
 | SM-G981B, SM-G981B/DS (S20 5G, Exynos) | yes |
-| SM-G980F, SM-G980F/DS (S20 4G, Exynos) | listed by LineageOS for `x1s`, but **boot plain LineageOS first**, see below |
+| SM-G980F, SM-G980F/DS (S20 4G, Exynos) | yes, with the same `x1s` build; see «The 4G model» below |
 | SM-G981U / U1 / W / N, SM-G9810 and other Snapdragon models (`x1q`) | **no**: different hardware, and LineageOS' `x1q` tree stops at 17.1 |
 | S20+ (`y2s`), S20 Ultra (`z3s`) | **no**: they have their own trees. S20 FE Snapdragon: [ports/r8q](../r8q/README.md) |
 
-**The 4G model.** The LineageOS wiki lists SM-G980F under `x1s`, but the device tree overlays packed into the `x1s`
-build (`universal9830-common/configs/kernel/x1s.cfg`) are all named after the 5G phone; the 4G ones are in `x1slte.cfg`,
-which this build doesn't use. If official LineageOS for `x1s` boots on your SM-G980F, BlueOS uses the same `dtbo`.
+## The 4G model (SM-G980F)
+LineageOS lists SM-G980F under `x1s`: there is no separate 4G build. The `dtbo` in it is made from the 5G phone's
+files only (`universal9830-common/configs/kernel/x1s.cfg`), so they were compared with the 4G ones in the kernel source
+(revision 21 and newer, `exynos990-x1s_eur_open_21.dts` and `exynos990-x1slte_eur_open_21.dts`):
+- They include the same files: power, modem, NFC, sensors, fingerprint, battery. In the kernel, the model option only
+  chooses which of these files are built.
+- What differs, besides the names: the compass calibration, a temperature sensor table, two pins and a modem debug
+  flag. So **the compass may be less accurate** on the 4G phone.
+- The `x1s` files don't cover hardware revisions 0–4 and 6–15. Check yours on the stock system, before unlocking:
+  ```
+  adb shell getprop ro.boot.revision
+  ```
+  21 or more is the case compared above; 5 and 16–20 have a 5G file too, but it wasn't compared. If the number is 0–4 or
+  6–15, or nothing is printed, install official LineageOS for `x1s` first and go on only if it boots.
+
+The 4G phone has no 5G, but the build may still show 5G options in the network settings: leave them on LTE.
 
 ## The screen density
 LineageOS sets 640 dpi, which makes the 1440×3200 screen 360×800 dp. BlueOS is laid out on a Pixel 6a, 411×914 dp (the
@@ -87,6 +100,7 @@ Besides the list in [PORTING.md](../../docs/PORTING.md):
 - All BlueOS 1.1.1 patches apply on the revisions in `blueos-pinned.xml` (177 of 177).
 - `apply-x1s-fixes.sh` on `device/samsung/x1s` `0444995`, twice in a row.
 - Every repository in `x1s.xml` has the branch it asks for.
+- The kernel's device tree files of the 4G and the 5G phone, compared for revision 21 (see «The 4G model»).
 - The device trees set none of the properties `config/blueos.mk` sets, so no «duplicate sysprop» is expected.
 
 **Not checked:** the build itself, booting, and everything on a real phone.
