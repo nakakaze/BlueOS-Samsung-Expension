@@ -43,23 +43,56 @@ corners 128 px). The fingerprint sensor's position is in pixels already.
 To keep 640 dpi, don't run the script: everything else in this guide is the same.
 
 ## Build
-You need Linux (or WSL2), about 350 GB of free SSD space and 32 GB of RAM. First do steps 1–3 of
-[BUILDING.md](../../docs/BUILDING.md). In step 3, `blueos.xml` must point at the repository and branch where you got this
-folder: `m89wppy/BlueOS` may not have `ports/x1s`. Then, from the top of the tree:
-```
-mkdir -p .repo/local_manifests
-cp vendor/blueos/ports/x1s/x1s.xml vendor/blueos/manifests/blueos-pinned.xml .repo/local_manifests/
-repo sync -j8 --force-sync
-vendor/blueos/ports/x1s/apply-x1s-fixes.sh
-source build/envsetup.sh
-breakfast x1s
-m bacon -j$(nproc)
-```
-`blueos-pinned.xml` is **needed**, not optional: on LineageOS 24.0 of 2026-12-25 five patches no longer apply (two in
-SetupWizard, all three in Updater). On the pinned revisions all of them do. `source build/envsetup.sh` must not print a
-single `BlueOS: FAILED`.
+You need 64-bit x86 Linux (Ubuntu 22.04 or 24.04) or Windows with WSL2, about 400 GB of free SSD space and 32 GB of RAM
+plus 32 GB or more of swap; LineageOS recommends 64 GB of RAM. The sources take hours to download, the first build hours
+more.
 
-The result, in `out/target/product/x1s/`: `BlueOS-<version>-x1s-<date>.zip` and `recovery.img`.
+### Windows: prepare WSL
+1. In PowerShell, `wsl -l -v` must list Ubuntu with VERSION 2.
+2. WSL takes only half of the RAM unless told otherwise. In PowerShell, `notepad $env:USERPROFILE\.wslconfig`
+   creates the settings file (the name must not end in `.txt`). For a computer with 32 GB, put in it:
+   ```ini
+   [wsl2]
+   memory=26GB
+   swap=40GB
+   ```
+   The swap file takes up to 40 GB on `C:` on top of the 400 GB.
+3. In PowerShell, `wsl --shutdown`, then open Ubuntu again. `free -h` shows about 25 GB and 40 GB of swap.
+4. Turn off sleep in Windows for the time of the build, and keep the Ubuntu window open: closing it stops the build.
+
+Everything below is typed in the Ubuntu window. Keep the sources in its own home folder, not under `/mnt/c`.
+
+### Packages and git (once)
+```
+sudo apt update
+sudo apt install bc bison build-essential ccache curl erofs-utils flex g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick kmod protobuf-compiler python3-protobuf lib32readline-dev lib32z1-dev libdw-dev libelf-dev libgnutls28-dev lz4 libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush python-is-python3 rsync schedtool squashfs-tools unzip xsltproc xxd zip zlib1g-dev
+git config --global user.name "me"
+git config --global user.email "me@example.com"
+```
+
+### Build
+Clone the repository and branch where you got this folder (`m89wppy/BlueOS` may not have `ports/x1s`), then run the
+script from the clone:
+```
+git clone -b <branch> https://github.com/<owner>/<repository> ~/blueos-port
+~/blueos-port/ports/x1s/build.sh check
+~/blueos-port/ports/x1s/build.sh
+```
+`check` only looks at the computer. The second command does everything: LineageOS 24.0 in `~/android/blueos`, `x1s.xml`,
+`blueos-pinned.xml`, MindTheGapps, `apply-x1s-fixes.sh`, the build. If it stops, read the last lines and run it again: it
+goes on from what is there. `build.sh build` only builds; the settings are at the top of the file.
+
+`blueos-pinned.xml` is **needed**, not optional: on LineageOS 24.0 of 2026-12-25 five patches no longer apply (two in
+SetupWizard, all three in Updater). On the pinned revisions all of them do.
+
+The result, in `~/android/blueos/out/target/product/x1s/`: `BlueOS-<version>-x1s-<date>.zip` and `recovery.img`. In WSL,
+open the folder in Windows Explorer, copy the two files to Windows and install from there: WSL doesn't see the phone's
+USB cable.
+```
+cd ~/android/blueos/out/target/product/x1s && explorer.exe .
+```
+The build is signed with Android's public test keys: fine for your own phone. To share builds, sign them with your own
+keys ([BUILDING.md](../../docs/BUILDING.md), «Signing»).
 
 ## Install
 **Unlocking erases the phone and trips Samsung Knox for good** (Samsung Pay, Secure Folder and some banking apps stop
@@ -100,6 +133,8 @@ Besides the list in [PORTING.md](../../docs/PORTING.md):
 - All BlueOS 1.1.1 patches apply on the revisions in `blueos-pinned.xml` (177 of 177).
 - `apply-x1s-fixes.sh` on `device/samsung/x1s` `0444995`, twice in a row.
 - Every repository in `x1s.xml` has the branch it asks for.
+- `build.sh`: the check and the download, for a few of the repositories but with the whole LineageOS manifest (no
+  conflicts); the build step only with stand-ins for Android's build tools.
 - The kernel's device tree files of the 4G and the 5G phone, compared for revision 21 (see «The 4G model»).
 - The device trees set none of the properties `config/blueos.mk` sets, so no «duplicate sysprop» is expected.
 

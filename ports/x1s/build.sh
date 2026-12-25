@@ -1,0 +1,179 @@
+#!/bin/bash
+# Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+# Builds BlueOS for the Galaxy S20 Exynos (x1s) on Ubuntu or Ubuntu in WSL2, from nothing to the zip. See README.md.
+#
+#   ports/x1s/build.sh          everything: check the computer, download the sources, build
+#   ports/x1s/build.sh check    only check the computer
+#   ports/x1s/build.sh sync     only download/update the sources and put the BlueOS changes in place
+#   ports/x1s/build.sh build    only build (after sync)
+#
+# Stopped halfway? Run it again: what is downloaded and compiled is kept.
+# Settings: TOP=<sources folder> (~/android/blueos), JOBS=<parallel jobs>, GAPPS=0 (no Google Play),
+#           FORCE=1 (go on although the computer looks too small),
+#           WSL_DISK=/mnt/d (the Windows drive WSL's disk is on, if it isn't C:)
+set -eo pipefail
+
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO=$(cd "$HERE/../.." && pwd)
+TOP=${TOP:-$HOME/android/blueos}
+STEP=${1:-all}
+export PATH="$HOME/bin:$PATH"
+
+say() { printf '\n== %s\n' "$*"; }
+die() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
+too_small() { [ "$FORCE" = 1 ] && echo "WARNING: $*" || die "$* (FORCE=1 to go on anyway)"; }
+
+case "$STEP" in all|check|sync|build) ;; *) sed -n '3,15p' "$0"; exit 1 ;; esac
+
+ram=$(awk '/^MemTotal/ {printf "%d", $2/1048576 + 0.5}' /proc/meminfo)
+swap=$(awk '/^SwapTotal/ {printf "%d", $2/1048576 + 0.5}' /proc/meminfo)
+
+check() {
+    say "Checking the computer"
+    [ "$(uname -s)-$(uname -m)" = Linux-x86_64 ] || die "Android builds only on 64-bit x86 Linux (or WSL2)"
+    [ "$(id -u)" != 0 ] || die "run this as your normal user, not with sudo"
+    case "$TOP" in *' '*) die "the sources folder can't have a space in its name: $TOP" ;; esac
+    mkdir -p "$TOP"
+    case "$(df --output=fstype "$TOP" | tail -1)" in
+        9p|drvfs|fuseblk|ntfs*|vfat|exfat) die "$TOP is on a Windows disk. Keep the sources inside Linux/WSL, for example in ~/android" ;;
+    esac
+
+    local missing=() c
+    for c in git git-lfs curl python3 rsync zip unzip bison flex gperf xsltproc xxd lz4 bc; do
+        command -v "$c" >/dev/null || missing+=("$c")
+    done
+    [ ${#missing[@]} = 0 ] || die "missing programs: ${missing[*]}. Install the packages listed in ports/x1s/README.md, «Build»"
+    [ -n "$(git config --global user.name)" ] && [ -n "$(git config --global user.email)" ] ||
+        die 'git needs a name (any): git config --global user.name "me"; git config --global user.email "me@example.com"'
+
+    local free
+    free=$(df --output=avail -BG "$TOP" | tail -1 | tr -dc 0-9)
+    echo "RAM $ram GB + swap $swap GB, free disk $free GB, $(nproc) CPU threads"
+    if [ ! -d "$TOP/.repo" ]; then
+        [ "$free" -ge 350 ] || too_small "$free GB free in $TOP: about 350 GB is needed, 400 GB recommended"
+    elif [ "$free" -lt 30 ]; then
+        too_small "only $free GB free in $TOP"
+    fi
+    if grep -qi microsoft /proc/version; then
+        # df inside WSL shows the size its disk may grow to, not what Windows has left
+        local win=${WSL_DISK:-/mnt/c} winfree
+        winfree=$(df --output=avail -BG "$win" 2>/dev/null | tail -1 | tr -dc 0-9) || true
+        if [ -z "$winfree" ]; then
+            echo "WARNING: can't see how much space Windows has left on $win: check it yourself"
+        else
+            echo "WSL: Windows has $winfree GB free on $win"
+            if [ ! -d "$TOP/.repo" ]; then
+                [ "$winfree" -ge 350 ] || too_small "Windows has only $winfree GB free on $win, where WSL keeps its disk: about 350 GB is needed, 400 GB recommended"
+            elif [ "$winfree" -lt 30 ]; then
+                too_small "Windows has only $winfree GB free on $win, where WSL keeps its disk"
+            fi
+        fi
+    fi
+    [ $((ram + swap)) -ge 60 ] ||
+        too_small "RAM + swap is $((ram + swap)) GB: at least 64 GB together is needed, or the build runs out of memory. Add swap (README.md, «Build»)"
+    [ "$ram" -ge 24 ] || echo "WARNING: with $ram GB of RAM the build will be very slow (WSL: raise memory= in .wslconfig)"
+}
+
+sync() {
+    local url branch
+    url=$(git -C "$REPO" config --get remote.origin.url) && branch=$(git -C "$REPO" symbolic-ref -q --short HEAD) ||
+        die "run this from your own git clone of the BlueOS repository, not from vendor/blueos"
+    url=${url%.git}; url=${url%/}
+    case "$url" in https://*) ;; *) die "clone the BlueOS repository by its https:// address (now: $url)" ;; esac
+
+    if ! command -v repo >/dev/null; then
+        say "Installing Google's repo tool to ~/bin"
+        mkdir -p ~/bin
+        curl -fsSL --retry 5 https://storage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo.new
+        chmod +x ~/bin/repo.new && mv ~/bin/repo.new ~/bin/repo
+    fi
+    git lfs install --skip-repo >/dev/null
+
+    say "LineageOS 24.0 in $TOP, BlueOS from $url ($branch)"
+    cd "$TOP"
+    [ -d .repo/manifests ] ||
+        repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle </dev/null
+
+    local m=.repo/local_manifests
+    mkdir -p $m
+    cp "$HERE/x1s.xml" "$REPO/manifests/blueos-pinned.xml" $m/
+    cat > $m/blueos.xml <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="blueos" fetch="${url%/*}" />
+  <project path="vendor/blueos" name="${url##*/}" remote="blueos" revision="refs/heads/$branch" />
+</manifest>
+XML
+    if [ "$GAPPS" = 0 ]; then
+        rm -f $m/gapps.xml  # repo sync removes vendor/gapps itself
+    else
+        cat > $m/gapps.xml <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project path="vendor/gapps" name="MindTheGapps/vendor_gapps" remote="github" revision="cinnamonbun" clone-depth="1" />
+</manifest>
+XML
+    fi
+
+    say "Downloading the sources (about 150 GB the first time, hours)"
+    local try
+    for try in 1 2 3 4; do
+        repo sync -c -j4 --force-sync && break
+        [ $try != 4 ] || die "repo sync failed 4 times: check the internet connection and the free disk space, then run this again"
+        echo "repo sync failed, trying again in $((try * 30)) s"; sleep $((try * 30))
+    done
+
+    mkdir -p vendor/extra
+    grep -qsF vendor/blueos/config/blueos.mk vendor/extra/product.mk ||
+        echo '$(call inherit-product, vendor/blueos/config/blueos.mk)' >> vendor/extra/product.mk
+    say "Galaxy S20 changes"
+    env -u ANDROID_BUILD_TOP vendor/blueos/ports/x1s/apply-x1s-fixes.sh
+}
+
+build() {
+    [ -f "$TOP/vendor/blueos/vendorsetup.sh" ] || die "no sources in $TOP yet: run «build.sh sync» first"
+    cd "$TOP"
+    grep -q 'TARGET_SCREEN_DENSITY := 560' device/samsung/x1s/BoardConfig.mk ||
+        env -u ANDROID_BUILD_TOP vendor/blueos/ports/x1s/apply-x1s-fixes.sh
+
+    local jobs=$JOBS
+    if [ -z "$jobs" ]; then
+        # About 3 GB of real RAM a job: counting swap too would make the build crawl
+        jobs=$((ram / 3))
+        [ $jobs -ge 4 ] || jobs=4
+        [ $jobs -le "$(nproc)" ] || jobs=$(nproc)
+    fi
+
+    # WSL adds the Windows PATH, with spaces and Windows programs in it: keep it away from the build
+    PATH=$(printf %s "$PATH" | tr : '\n' | grep -v '^/mnt/' | paste -sd:)
+
+    say "BlueOS patches"
+    mkdir -p out
+    local log=$TOP/out/blueos-patches.log
+    # Android's own shell code doesn't run under «set -e»
+    set +e +o pipefail
+    source build/envsetup.sh > "$log" 2>&1
+    grep 'BlueOS:' "$log"
+    if grep -q 'BlueOS: FAILED' "$log"; then die "a patch didn't apply. Run «build.sh sync» again; if it repeats, see docs/PORTING.md"; fi
+    [ -n "$BLUEOS_VERSION" ] || { tail -20 "$log"; die "build/envsetup.sh didn't load vendor/blueos"; }
+
+    say "Building with $jobs jobs (the first time takes hours)"
+    local start; start=$(date +%s)
+    breakfast x1s || die "breakfast x1s failed: the error is above"
+    m bacon -j"$jobs" || die "the build failed: the first error above the last lines says why. «Killed» or no error = out of memory: run again with JOBS=4"
+    set -eo pipefail
+
+    local out=$TOP/out/target/product/x1s zip
+    zip=$(find "$out" -maxdepth 1 -name 'BlueOS-*-x1s-*.zip' -newermt "@$start" | sort | tail -1)
+    [ -n "$zip" ] || zip=$(ls -t "$out"/BlueOS-*-x1s-*.zip 2>/dev/null | head -1) || true
+    [ -n "$zip" ] && [ -f "$out/recovery.img" ] || die "the build finished, but there is no zip or recovery.img in $out"
+    say "Done. For the phone (README.md, «Install»):"
+    ls -lh "$zip" "$out/recovery.img"
+}
+
+case "$STEP" in
+    all) check; sync; build ;;
+    check) check ;;
+    sync) check; sync ;;
+    build) check; build ;;
+esac
