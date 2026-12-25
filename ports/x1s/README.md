@@ -40,7 +40,8 @@ smaller than on plain LineageOS; Settings → Display → Display size makes the
 rounded corners were written in dp, so the script rewrites them in pixels at the size they had (cutout 96×140 px,
 corners 128 px). The fingerprint sensor's position is in pixels already.
 
-To keep 640 dpi, don't run the script: everything else in this guide is the same.
+`build.sh` always runs this script. To keep 640 dpi, build by hand with [BUILDING.md](../../docs/BUILDING.md), `x1s.xml`
+and `blueos-pinned.xml`, and don't run it.
 
 ## Build
 You need 64-bit x86 Linux (Ubuntu 22.04 or 24.04) or Windows with WSL2, about 400 GB of free SSD space and 32 GB of RAM
