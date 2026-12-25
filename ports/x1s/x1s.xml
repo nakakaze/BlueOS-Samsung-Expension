@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     Galaxy S20 Exynos (x1s) on a LineageOS 24.0 tree: copy to .repo/local_manifests/x1s.xml. See README.md. -->
+<manifest>
+  <project path="device/samsung/x1s" remote="github" name="LineageOS/android_device_samsung_x1s" revision="lineage-24.0" />
+  <project path="device/samsung/universal9830-common" remote="github" name="LineageOS/android_device_samsung_universal9830-common" revision="lineage-24.0" />
+  <project path="device/samsung_slsi/sepolicy" remote="github" name="LineageOS/android_device_samsung_slsi_sepolicy" revision="lineage-24.0" />
+  <project path="hardware/samsung" remote="github" name="LineageOS/android_hardware_samsung" revision="lineage-24.0" />
+  <project path="hardware/samsung_slsi/nfc" remote="github" name="LineageOS/android_hardware_samsung_slsi_nfc" revision="lineage-24.0" />
+  <project path="hardware/samsung_slsi-linaro/codec2" remote="github" name="LineageOS/android_hardware_samsung_slsi-linaro_codec2" revision="lineage-24.0" />
+  <project path="hardware/samsung_slsi-linaro/config" remote="github" name="LineageOS/android_hardware_samsung_slsi-linaro_config" revision="lineage-24.0" />
+  <project path="hardware/samsung_slsi-linaro/exynos" remote="github" name="LineageOS/android_hardware_samsung_slsi-linaro_exynos" revision="lineage-24.0" />
+  <project path="hardware/samsung_slsi-linaro/exynos5" remote="github" name="LineageOS/android_hardware_samsung_slsi-linaro_exynos5" revision="lineage-24.0" />
+  <project path="hardware/samsung_slsi-linaro/graphics" remote="github" name="LineageOS/android_hardware_samsung_slsi-linaro_graphics" revision="lineage-24.0" />
+  <project path="hardware/samsung_slsi-linaro/interfaces" remote="github" name="LineageOS/android_hardware_samsung_slsi-linaro_interfaces" revision="lineage-24.0" />
+  <project path="hardware/samsung_slsi-linaro/openmax" remote="github" name="LineageOS/android_hardware_samsung_slsi-linaro_openmax" revision="lineage-24.0" />
+  <project path="kernel/samsung/universal9830" remote="github" name="LineageOS/android_kernel_samsung_universal9830" revision="lineage-24.0" clone-depth="1" />
+  <project path="vendor/samsung/x1s" remote="github" name="TheMuppets/proprietary_vendor_samsung_x1s" revision="lineage-24.0" clone-depth="1" />
+  <project path="vendor/samsung/universal9830-common" remote="github" name="TheMuppets/proprietary_vendor_samsung_universal9830-common" revision="lineage-24.0" clone-depth="1" />
+</manifest>
