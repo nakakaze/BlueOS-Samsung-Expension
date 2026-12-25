@@ -61,14 +61,19 @@ more.
 3. In PowerShell, `wsl --shutdown`, then open Ubuntu again. `free -h` shows about 25 GB and 40 GB of swap.
 4. Turn off sleep in Windows for the time of the build, and keep the Ubuntu window open: closing it stops the build.
 
-**Not enough space on `C:`?** Move the whole Ubuntu to another drive (NTFS, better an internal one). In PowerShell, with
-the name `wsl -l -v` shows, here `Ubuntu` and `D:`:
+**Not enough space on `C:`?** Keep the whole Ubuntu on another drive (NTFS, better an internal one), here `D:`. If Ubuntu
+isn't installed yet, install it there, in PowerShell:
+```
+wsl --update
+wsl --install -d Ubuntu-24.04 --location D:\WSL\Ubuntu
+```
+If it is installed, move it, with the name `wsl -l -v` shows, here `Ubuntu`:
 ```
 wsl --update
 wsl --shutdown
 wsl --manage Ubuntu --move D:\WSL\Ubuntu
 ```
-Back up anything important in that Ubuntu first. In the Ubuntu window, tell `build.sh` which drive to check, `d` for `D:`:
+Back up anything important in that Ubuntu before moving it. In the Ubuntu window, tell `build.sh` which drive to check, `d` for `D:`:
 `echo 'export WSL_DISK=/mnt/d' >> ~/.bashrc`, then open a new window. The swap file stays on `C:`: leave it there if that is
 an SSD. On a spinning hard disk the build works, but takes much longer than on an SSD: try `JOBS=4`.
 
