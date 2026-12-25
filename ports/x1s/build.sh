@@ -120,13 +120,17 @@ XML
 
     say "Downloading the sources (hours the first time)"
     echo "Errors like «RPC failed» or «early EOF» are dropped connections: they are tried again by themselves."
-    # What is complete stays, so every round has less to do; fewer connections at a time after a failure
+    # `repo` downloads the many small projects well, but a big one starts from zero when the connection drops, and from
+    # the second try on with its whole history: fetch-big.py gets those in small pieces
     local try jobs=${SYNC_JOBS:-4}
-    for try in 1 2 3 4 5 6 7 8; do
-        repo sync -c -j"$jobs" --force-sync --retry-fetches=3 && break
-        [ $try != 8 ] || die "the download failed 8 times. What is complete is kept: check the internet connection (VPN off, cable instead of Wi-Fi) and run this again"
+    for try in 1 2 3 4 5 6; do
+        if [ -d .repo/projects ]; then
+            "$HERE/fetch-big.py" "$TOP" || echo "Some big projects are not finished yet"
+        fi
+        repo sync -c -j"$jobs" --force-sync --retry-fetches=1 && break
+        [ $try != 6 ] || die "the download failed 6 times. What is complete is kept: check the internet connection (VPN off, cable instead of Wi-Fi) and run this again"
         [ "$jobs" -le 1 ] || jobs=$((jobs / 2))
-        echo "Round $try had errors. Going on in $((try * 15)) s with $jobs download(s) at a time"; sleep $((try * 15))
+        echo "Round $try had errors. Going on in $((try * 15)) s"; sleep $((try * 15))
     done
 
     mkdir -p vendor/extra
