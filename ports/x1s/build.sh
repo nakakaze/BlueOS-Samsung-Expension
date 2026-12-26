@@ -140,11 +140,25 @@ XML
     env -u ANDROID_BUILD_TOP vendor/blueos/ports/x1s/apply-x1s-fixes.sh
 }
 
+# A newer copy of this script can pin more projects: get only those, without updating the rest of LineageOS
+update_pins() {
+    local path rev old=()
+    cp "$REPO/manifests/blueos-pinned.xml" .repo/local_manifests/
+    while read -r path rev; do
+        git -C "$path" merge-base --is-ancestor "$rev" HEAD 2>/dev/null || old+=("$path")
+    done < <(sed -n 's/.*<extend-project .* path="\([^"]*\)" revision="\([^"]*\)".*/\1 \2/p' "$REPO/manifests/blueos-pinned.xml")
+    [ ${#old[@]} != 0 ] || return 0
+    say "Getting the pinned revision of: ${old[*]}"
+    repo sync -c --force-sync --no-manifest-update --retry-fetches=3 "${old[@]}" ||
+        die "that download failed: check the internet connection and run this again"
+}
+
 build() {
     [ -f "$TOP/vendor/blueos/vendorsetup.sh" ] || die "no sources in $TOP yet: run «build.sh sync» first"
     cd "$TOP"
     grep -q 'TARGET_SCREEN_DENSITY := 560' device/samsung/x1s/BoardConfig.mk ||
         env -u ANDROID_BUILD_TOP vendor/blueos/ports/x1s/apply-x1s-fixes.sh
+    update_pins
 
     local jobs=$JOBS
     if [ -z "$jobs" ]; then
@@ -170,7 +184,12 @@ build() {
     say "Building with $jobs jobs (the first time takes hours)"
     local start; start=$(date +%s)
     breakfast x1s || die "breakfast x1s failed: the error is above"
-    m bacon -j"$jobs" || die "the build failed: the first error above the last lines says why. «Killed» or no error = out of memory: run again with JOBS=4"
+    # -k0: after an error go on with everything that doesn't depend on it, so that one run shows all the errors
+    if ! m bacon -j"$jobs" -k0; then
+        say "The errors, shortened (all of it: $TOP/out/error.log)"
+        grep -aE '^(FAILED|error):|: (fatal )?error:|Killed|Out of memory|OutOfMemory|No space left' out/error.log | cut -c1-300 | head -40
+        die "the build failed: send the lines above, from «The errors». «Killed» or no error = out of memory: run again with JOBS=4"
+    fi
     set -eo pipefail
 
     local out=$TOP/out/target/product/x1s zip

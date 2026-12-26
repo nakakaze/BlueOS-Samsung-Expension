@@ -101,7 +101,11 @@ goes on from what is there. Lines like «RPC failed» or «early EOF» are dropp
 gets the big projects in small pieces (`fetch-big.py`). If it gives up, turn off any VPN, use a cable instead of Wi-Fi, and run it with `SYNC_JOBS=1`. `build.sh build` only builds; the settings are at the top of the file.
 
 `blueos-pinned.xml` is **needed**, not optional: on LineageOS 24.0 of 2026-12-25 five patches no longer apply (two in
-SetupWizard, all three in Updater). On the pinned revisions all of them do.
+SetupWizard, all three in Updater). On the pinned revisions all of them do. It also holds back `lineage-sdk`: the pinned
+LineageParts doesn't compile with a newer one (`cannot find symbol TRUST_INTERFACE_HINTED`).
+
+After an error the build goes on with everything that doesn't depend on it, and the script lists the errors at the end.
+What is compiled is kept for the next run.
 
 The result, in `~/android/blueos/out/target/product/x1s/`: `BlueOS-<version>-x1s-<date>.zip` and `recovery.img`. In WSL,
 open the folder in Windows Explorer, copy the two files to Windows and install from there: WSL doesn't see the phone's
@@ -156,7 +160,10 @@ Besides the list in [PORTING.md](../../docs/PORTING.md):
 - The kernel's device tree files of the 4G and the 5G phone, compared for revision 21 (see «The 4G model»).
 - The device trees set none of the properties `config/blueos.mk` sets, so no «duplicate sysprop» is expected.
 
-**Not checked:** the build itself, booting, and everything on a real phone.
+- A first real build (2026-12-26, WSL2) compiled 198,408 of 232,604 steps, then stopped at the `lineage-sdk` mismatch
+  that is now pinned.
+
+**Not checked:** a build to the end, booting, and everything on a real phone.
 
 Revisions looked at: `x1s` `0444995`, `universal9830-common` `4d69724`, kernel `1a781d0`, blobs `x1s` `6f3d85c`,
 `universal9830-common` blobs `b4d66df`.
