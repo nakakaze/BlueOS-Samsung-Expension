@@ -1,0 +1,43 @@
+//
+// Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+// build.sh copies this as vendor/blueos-lite/Android.bp. It is called .txt here because the build of the full BlueOS
+// (Android 17) reads every Android.bp in this repository.
+//
+
+java_import {
+    name: "blueos-lite-gdx",
+    jars: ["spine/gdx-1.14.0.jar"],
+    sdk_version: "current",
+}
+
+java_import {
+    name: "blueos-lite-spine-libgdx",
+    jars: ["spine/spine-libgdx-4.2.12.jar"],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "blueos-lite-spine-android",
+    aars: ["spine/spine-android-4.2.12.aar"],
+    static_libs: [
+        "blueos-lite-spine-libgdx",
+        "blueos-lite-gdx",
+    ],
+    sdk_version: "current",
+}
+
+android_app {
+    name: "BlueOSLite",
+    srcs: ["app/src/**/*.java"],
+    resource_dirs: ["app/res"],
+    asset_dirs: ["app/assets"],
+    manifest: "app/AndroidManifest.xml",
+    static_libs: ["blueos-lite-spine-android"],
+    sdk_version: "current",
+    min_sdk_version: "29",
+    product_specific: true,
+    // the Spine classes find each other by reflection
+    optimize: {
+        enabled: false,
+    },
+}

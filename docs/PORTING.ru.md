@@ -17,7 +17,8 @@
    перенести недостающее с соседних устройств. Так сделан Galaxy S20 FE: [ports/r8q](../ports/r8q/README.md).
 
 Пример первого случая — Galaxy S20 на Exynos (на телефоне ещё не проверен): понадобилось изменить только плотность
-экрана, [ports/x1s](../ports/x1s/README.md).
+экрана, [ports/x1s](../ports/x1s/README.md). Для телефона, который слишком стар для Android 17, есть BlueOS Lite на
+Android 13, например для Galaxy S6: [ports/zeroflte](../ports/zeroflte/README.md).
 
 ## Что проверить на другом экране
 Всё ниже настроено и измерено на Pixel 6a (1080×2400, 420 dpi, сетка рабочего стола 4×5).

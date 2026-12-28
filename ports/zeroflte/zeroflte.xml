@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     Galaxy S6 (zeroflte) on a LineageOS 20.0 tree: copied to .repo/local_manifests/ by build.sh. The device sources are
+     the Exynos7420 project's (https://github.com/Exynos7420/local_manifests, branch lineage-20.0), held at the
+     revisions of 2026-12-28 so that every build gets the same ones. -->
+<manifest>
+  <remove-project name="LineageOS/android_hardware_samsung" optional="true" />
+
+  <project path="device/samsung/zeroflte" remote="github" name="Exynos7420/android_device_samsung_zerofltexx" revision="ba222d2e1c4b1efb14a536bbfb966e41cf6c2c31" />
+  <project path="device/samsung/universal7420-common" remote="github" name="Exynos7420/android_device_samsung_universal7420-common" revision="d50e8165fc02ed4c385e609c4d8cd4bc242a2162" />
+  <project path="device/samsung_slsi/sepolicy" remote="github" name="LineageOS/android_device_samsung_slsi_sepolicy" revision="52e4e8929d4c0c14a213b09c448d09717940c091" />
+  <project path="kernel/samsung/universal7420" remote="github" name="Exynos7420/android_kernel_samsung_universal7420" revision="05f3bc1b3ee4d0f45016f4b612d1682f546103d4" clone-depth="1" />
+  <project path="vendor/samsung" remote="github" name="Exynos7420/proprietary_vendor_samsung" revision="ffb5e199944be2dfc02a2d34c89a2f29afd1c39a" clone-depth="1" />
+  <project path="hardware/samsung" remote="github" name="Exynos7420/android_hardware_samsung" revision="ea4e42968215d9c471216954b899701c6823ac47" />
+  <project path="hardware/samsung_slsi-linaro/exynos" remote="github" name="Exynos7420/android_hardware_samsung_slsi-linaro_exynos" revision="59ec2b6514fe095de3ba1ef79caa48f2ee6c378a" />
+  <project path="hardware/samsung_slsi-linaro/exynos5" remote="github" name="Exynos7420/android_hardware_samsung_slsi-linaro_exynos5" revision="47b57f7b16ca50387b6507a8d67d59657f72da28" />
+  <project path="hardware/samsung_slsi-linaro/openmax" remote="github" name="Exynos7420/android_hardware_samsung_slsi-linaro_openmax" revision="0faa3d4cad375a31bf43dea0d0bfea274c5972d7" />
+  <project path="hardware/samsung_slsi-linaro/graphics" remote="github" name="Exynos7420/android_hardware_samsung_slsi-linaro_graphics" revision="9de623247cc8c45f67283843dd2382e3b01e1c6b" />
+  <project path="hardware/samsung_slsi-linaro/config" remote="github" name="Exynos7420/android_hardware_samsung_slsi-linaro_config" revision="646f8ce8a25385ebd4d384c794d0278255d303dd" />
+  <project path="hardware/samsung_slsi-linaro/interfaces" remote="github" name="Exynos7420/android_hardware_samsung_slsi-linaro_interfaces" revision="5446f9170340e3466376c29f40fb53ee12628be3" />
+
+  <!-- three patches Android 13 needs on this phone (keystore, fingerprint, graphics): build.sh runs its apply.sh -->
+  <project path="vendor/exynos7420-patches" remote="github" name="Exynos7420/patches" revision="c6e2ea7dfc907ac70498a8e0f57bf139358aafdd" />
+</manifest>
