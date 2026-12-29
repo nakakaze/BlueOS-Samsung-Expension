@@ -56,7 +56,7 @@ To change the parts of BlueOS Lite, edit `lite/` here, not `vendor/blueos-lite`:
 accounts** (or the phone stays locked to them), and bring the stock Android 7 up to date.
 
 1. If Developer options has «OEM unlocking», turn it on.
-2. Get TWRP for `zeroflte` from [twrp.me](https://twrp.me/samsung/samsunggalaxys6.html), as an `.img` file.
+2. Get TWRP for `zeroflte` from [dl.twrp.me/zeroflte](https://dl.twrp.me/zeroflte): the newest `.img`, not `.tar`.
 3. Power off. Hold **Volume Down + Home + Power**, confirm with Volume Up, connect the USB cable, and flash it with
    [samloader-rs](https://github.com/topjohnwu/samloader-rs/releases/latest):
    ```
@@ -64,7 +64,8 @@ accounts** (or the phone stays locked to them), and bring the stock Android 7 up
    ```
 4. Hold **Volume Down + Home + Power** until the screen goes black, then at once **Volume Up + Home + Power**: TWRP must
    start before the stock system does, which would put its own recovery back.
-5. In TWRP: **Wipe → Format Data → yes**, then **Advanced Wipe** → System, Cache, Dalvik.
+5. In TWRP, **Backup → EFS** (and Boot, System) first, and copy the `TWRP` folder to the computer: EFS holds the phone's
+   IMEI, and nobody can give it back to you. Then **Wipe → Format Data → yes**, then **Advanced Wipe** → System, Cache, Dalvik.
 6. **Advanced → ADB Sideload**, then on the computer:
    ```
    adb sideload lineage-20.0-<date>-UNOFFICIAL-BlueOS-Lite-0.1-zeroflte.zip
@@ -80,7 +81,7 @@ Blue-chan: long press on the home screen → Wallpaper & style → live wallpape
 - The wallpaper's code compiles against the Android 13 SDK. Her movements ran on a computer (idle, look, pat, 16 minutes of
   idle without drift), and pictures of them look right.
 
-- First real build (2026-12-29, WSL2, 32 GB of RAM): the download, the patches and every other step went through; only the
-  wallpaper app failed. Fixed since: it now compiles with Android 13's own D8, but not yet inside the whole build.
+- Built to the end on 2026-12-29 (WSL2, 32 GB of RAM, commit `0edfb70`): a zip of 762 MB that passes the zip test, with the
+  wallpaper app, the boot animation, the lock sounds and the wallpaper in it.
 
-**Not checked:** a finished zip, booting, and everything on a real phone.
+**Not checked:** booting, and everything on a real phone.
