@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BlueOS widgets: dark theme -->
+<resources>
+    <color name="blueos_widget_card">@android:color/system_surface_container_dark</color>
+    <color name="blueos_widget_card_highest">@android:color/system_surface_container_highest_dark</color>
+    <color name="blueos_widget_on_surface">@android:color/system_on_surface_dark</color>
+    <color name="blueos_widget_on_surface_variant">@android:color/system_on_surface_variant_dark</color>
+    <color name="blueos_widget_primary">@android:color/system_primary_dark</color>
+    <color name="blueos_widget_on_primary">@android:color/system_on_primary_dark</color>
+    <color name="blueos_widget_primary_container">@android:color/system_primary_container_dark</color>
+    <color name="blueos_widget_on_primary_container">@android:color/system_on_primary_container_dark</color>
+    <color name="blueos_widget_tertiary">@android:color/system_tertiary_dark</color>
+</resources>

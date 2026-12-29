@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BlueOS Look</string>
+    <string name="wallpaper_description">Blue-chan lives on your home screen</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="widgets">Widgets</string>
+    <string name="settings">Settings</string>
+    <string name="name_hint">Your name (empty = Sensei)</string>
+    <string name="voice">Blue-chan speaks</string>
+    <string name="wallpaper_voice">…also as the wallpaper</string>
+    <string name="credit">\nBased on BlueOS by m89wppy: https://github.com/m89wppy/BlueOS\n\nSpine Runtimes © Esoteric Software</string>
+    <string name="no_live_wallpapers">This phone has no live wallpaper picker</string>
+    <string name="pin_by_hand">Touch and hold the home screen, then Widgets → BlueOS Look</string>
+    <string name="blueos_battery_widget">Battery</string>
+    <string name="blueos_battery_widget_description">The phone\'s charge</string>
+    <string name="blueos_battery_widget_charging">Charging</string>
+    <string name="blueos_battery_widget_headphones">Headphones</string>
+    <string name="blueos_battery_widget_full_in">Full in %1$s</string>
+    <string name="blueos_battery_widget_full">Charged</string>
+    <string name="blueos_summary_widget">Summary</string>
+    <string name="blueos_summary_widget_description">Greeting, date and the next alarm</string>
+    <string name="blueos_summary_morning">"Good morning, "</string>
+    <string name="blueos_summary_day">"Good afternoon, "</string>
+    <string name="blueos_summary_evening">"Good evening, "</string>
+    <string name="blueos_summary_night">"Good night, "</string>
+    <string name="blueos_summary_sensei">Sensei</string>
+    <string name="blueos_clock_widget_card">Clock card</string>
+    <string name="blueos_clock_widget_card_description">Time with a halo, date and the next alarm on a card</string>
+    <string name="blueos_clock_widget_halo">Halo clock</string>
+    <string name="blueos_clock_widget_halo_description">Time with a halo, no background</string>
+    <string name="blueos_clock_widget_tile">Clock tile</string>
+    <string name="blueos_clock_widget_tile_description">Hours over minutes under a halo</string>
+</resources>

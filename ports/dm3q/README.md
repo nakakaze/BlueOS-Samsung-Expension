@@ -34,6 +34,9 @@ Was bei Binary 9 oder höher **nicht** hilft: Root über Sicherheitslücken (öf
 startet damit nicht), «EDL-Dateien» und fremde Bootloader aus Foren (kein bestätigter Erfolg, das Telefon kann dabei
 endgültig kaputtgehen), bezahlte «Unlock-Dienste».
 
+**Kein Weg offen?** Figur, Live-Hintergrund und Widgets von BlueOS gibt es auch als normale App, ohne Entsperren:
+[ports/app](../app/README.md).
+
 ## 2. Bootloader entsperren
 **Vorher wissen:** Alles auf dem Telefon wird gelöscht, mehrmals. Knox wird **dauerhaft** ausgelöst: Samsung Wallet/Pay,
 Sicherer Ordner und manche Banking-Apps gehen nie wieder, auch nicht mit Original-Firmware. Fotos, Chats und

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_description">Blue-chan wohnt auf deinem Startbildschirm</string>
+    <string name="wallpaper">Hintergrund</string>
+    <string name="widgets">Widgets</string>
+    <string name="settings">Optionen</string>
+    <string name="name_hint">Dein Name (leer = Sensei)</string>
+    <string name="voice">Blue-chan spricht</string>
+    <string name="wallpaper_voice">… auch als Hintergrund</string>
+    <string name="credit">\nBasiert auf BlueOS von m89wppy: https://github.com/m89wppy/BlueOS\n\nSpine Runtimes © Esoteric Software</string>
+    <string name="no_live_wallpapers">Dieses Telefon hat keine Auswahl für Live-Hintergründe</string>
+    <string name="pin_by_hand">Startbildschirm gedrückt halten, dann Widgets → BlueOS Look</string>
+    <string name="blueos_battery_widget">Akku</string>
+    <string name="blueos_battery_widget_description">Ladestand des Telefons</string>
+    <string name="blueos_battery_widget_charging">Lädt</string>
+    <string name="blueos_battery_widget_headphones">Kopfhörer</string>
+    <string name="blueos_battery_widget_full_in">Voll in %1$s</string>
+    <string name="blueos_battery_widget_full">Geladen</string>
+    <string name="blueos_summary_widget">Übersicht</string>
+    <string name="blueos_summary_widget_description">Begrüßung, Datum und nächster Wecker</string>
+    <string name="blueos_summary_morning">"Guten Morgen, "</string>
+    <string name="blueos_summary_day">"Guten Tag, "</string>
+    <string name="blueos_summary_evening">"Guten Abend, "</string>
+    <string name="blueos_summary_night">"Gute Nacht, "</string>
+    <string name="blueos_summary_sensei">Sensei</string>
+    <string name="blueos_clock_widget_card">Uhr auf Karte</string>
+    <string name="blueos_clock_widget_card_description">Uhrzeit mit Halo, Datum und nächster Wecker auf einer Karte</string>
+    <string name="blueos_clock_widget_halo">Halo-Uhr</string>
+    <string name="blueos_clock_widget_halo_description">Uhrzeit mit Halo, ohne Hintergrund</string>
+    <string name="blueos_clock_widget_tile">Uhr als Kachel</string>
+    <string name="blueos_clock_widget_tile_description">Stunden über Minuten unter einem Halo</string>
+</resources>

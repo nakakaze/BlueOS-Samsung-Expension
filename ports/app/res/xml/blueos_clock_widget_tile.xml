@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BlueOS clock tile -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/blueos_clock_widget_tile_description"
+    android:initialLayout="@layout/blueos_clock_widget_tile"
+    android:minWidth="90dp"
+    android:minHeight="90dp"
+    android:minResizeWidth="90dp"
+    android:minResizeHeight="90dp"
+    android:previewLayout="@layout/blueos_clock_widget_tile"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />
