@@ -187,7 +187,8 @@ build() {
     # -k0: after an error go on with everything that doesn't depend on it, so that one run shows all the errors
     if ! m bacon -j"$jobs" -k0; then
         say "The errors, shortened (all of it: $TOP/out/error.log)"
-        grep -aE '^(FAILED|error):|: (fatal )?error:|Killed|Out of memory|OutOfMemory|No space left' out/error.log | cut -c1-300 | head -40
+        # error.log can have colour codes in it
+        sed 's/\x1b\[[0-9;]*[mK]//g' out/error.log | grep -aE '^(FAILED|error):|: (fatal )?error:|Killed|Out of memory|OutOfMemory|No space left' | cut -c1-300 | head -40
         die "the build failed: send the lines above, from «The errors». «Killed» or no error = out of memory: run again with JOBS=4"
     fi
     set -eo pipefail

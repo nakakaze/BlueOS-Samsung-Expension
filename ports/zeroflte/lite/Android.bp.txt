@@ -32,7 +32,12 @@ android_app {
     resource_dirs: ["app/res"],
     asset_dirs: ["app/assets"],
     manifest: "app/AndroidManifest.xml",
-    static_libs: ["blueos-lite-spine-android"],
+    // all three: in Android 13 an android_library_import doesn't pass its own static_libs on
+    static_libs: [
+        "blueos-lite-spine-android",
+        "blueos-lite-spine-libgdx",
+        "blueos-lite-gdx",
+    ],
     sdk_version: "current",
     min_sdk_version: "29",
     product_specific: true,

@@ -101,7 +101,7 @@ lite() {
     cp -R "$HERE/lite/app" "$HERE/lite/media" "$HERE/lite/overlay" "$HERE/lite/blueos-lite.mk" "$new/"
     cp "$HERE/lite/Android.bp.txt" "$new/Android.bp"
     cp "$REPO/NOTICE" "$new/"
-    cp "$REPO"/prebuilts/spine/*.jar "$REPO"/prebuilts/spine/*.aar "$new/spine/"
+    python3 "$HERE/lite/strip-method-parameters.py" "$new/spine" "$REPO"/prebuilts/spine/*.jar "$REPO"/prebuilts/spine/*.aar
     cp "$REPO"/libs/arona/assets/bluechan/bluechan.{skel,atlas,png} "$new/app/assets/"
     cp "$REPO/media/bootanimation/bootanimation.zip" "$REPO"/media/audio/ui/BlueOS_{Lock,Unlock}_Start.ogg "$new/media/"
     # -c: files that are the same keep their date, so they aren't built again
@@ -174,7 +174,8 @@ build() {
     # -k0: after an error go on with everything that doesn't depend on it, so that one run shows all the errors
     if ! m bacon -j"$jobs" -k0; then
         say "The errors, shortened (all of it: $TOP/out/error.log)"
-        grep -aE '^(FAILED|error):|: (fatal )?error:|Killed|Out of memory|OutOfMemory|No space left' out/error.log | cut -c1-300 | head -40
+        # error.log has colour codes in it
+        sed 's/\x1b\[[0-9;]*[mK]//g' out/error.log | grep -aE '^(FAILED|error):|: (fatal )?error:|Killed|Out of memory|OutOfMemory|No space left' | cut -c1-300 | head -40
         die "the build failed: send the lines above, from «The errors». «Killed» or no error = out of memory: run again with JOBS=2"
     fi
     set -eo pipefail

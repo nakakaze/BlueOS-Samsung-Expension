@@ -1,6 +1,6 @@
 # BlueOS Lite on Samsung Galaxy S6 (zeroflte)
 
-**Not built or tried on a phone yet.** What was checked is at the end.
+**Not tried on a phone yet.** What was checked is at the end.
 
 For the **SM-G920F, SM-G920I and SM-G920FD**. Not for the S6 edge (SM-G925), edge+ or US models: Settings → About phone
 shows the model.
@@ -80,4 +80,7 @@ Blue-chan: long press on the home screen → Wallpaper & style → live wallpape
 - The wallpaper's code compiles against the Android 13 SDK. Her movements ran on a computer (idle, look, pat, 16 minutes of
   idle without drift), and pictures of them look right.
 
-**Not checked:** `build.sh` beyond a syntax check, the build itself, booting, and everything on a real phone.
+- First real build (2026-12-29, WSL2, 32 GB of RAM): the download, the patches and every other step went through; only the
+  wallpaper app failed. Fixed since: it now compiles with Android 13's own D8, but not yet inside the whole build.
+
+**Not checked:** a finished zip, booting, and everything on a real phone.
