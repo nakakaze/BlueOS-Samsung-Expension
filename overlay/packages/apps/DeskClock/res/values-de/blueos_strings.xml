@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     German: only texts that differ from the English ones. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="blueos_clock_widget_card">Uhr als Karte</string>
+    <string name="blueos_clock_widget_card_description">Uhrzeit mit Halo, Datum und nächster Wecker auf einer Karte</string>
+    <string name="blueos_clock_widget_halo">Halo-Uhr</string>
+    <string name="blueos_clock_widget_halo_description">Uhrzeit mit Halo, ohne Hintergrund</string>
+    <string name="blueos_clock_widget_tile">Uhr als Kachel</string>
+    <string name="blueos_clock_widget_tile_description">Stunden über Minuten unter einem Halo</string>
+    <string name="blueos_clock_widget_alarm">Nächster Wecker</string>
+    <string name="blueos_clock_widget_alarm_description">Wann der nächste Wecker klingelt</string>
+    <string name="blueos_clock_widget_no_alarms">Keine Wecker</string>
+</resources>

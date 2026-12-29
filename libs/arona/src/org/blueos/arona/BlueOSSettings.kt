@@ -35,7 +35,7 @@ object BlueOSSettings {
 
     const val ARONA_VOICE = "blueos_arona_voice"             // 0 voice, 1 emotion SFX, 2 silent
     const val ARONA_TEXT = "blueos_arona_text"
-    const val ARONA_LANG = "blueos_arona_lang"               // "ru", "en", "zh", "ko", "ja", "hi", "es"
+    const val ARONA_LANG = "blueos_arona_lang"               // "ru", "en", "zh", "ko", "ja", "hi", "es", "de"
     const val USER_NAME = "blueos_user_name"                 // 1.0.1: optional custom nickname replacing "Sensei" (empty = default)
     const val ARONA_EMO_ONLY = "blueos_arona_emo_only"
     const val ARONA_NOTIF = "blueos_arona_notif"
@@ -284,7 +284,7 @@ object BlueOSSettings {
     const val BACK_FAN_DYNAMIC_HOME_WIDGET = "blueos_back_fan_dynamic_home_widget" // 1: use widget style on Home screen
 
     // 1.0.1: Assistant language, templates, prompts, extra wake phrases, TTS mode
-    const val ASSISTANT_LANG = "blueos_assistant_lang"             // "auto", "ru", "en", "zh", "ko", "ja", "hi", "es"
+    const val ASSISTANT_LANG = "blueos_assistant_lang"             // "auto", "ru", "en", "zh", "ko", "ja", "hi", "es", "de"
     const val ASSISTANT_TEMPLATE = "blueos_assistant_template"     // "canon", "operator", "companion", "tutor", "coder", "custom"
     const val ASSISTANT_PROMPT_ARONA = "blueos_assistant_prompt_arona"
     const val ASSISTANT_PROMPT_PLANA = "blueos_assistant_prompt_plana"
@@ -554,10 +554,13 @@ object BlueOSSettings {
 
     fun defaultLang(): String {
         val sys = java.util.Locale.getDefault().language.lowercase(java.util.Locale.ROOT)
-        return if (sys in setOf("ru", "en", "zh", "ko", "ja", "hi", "es")) sys else "en"
+        return if (sys in setOf("ru", "en", "zh", "ko", "ja", "hi", "es", "de")) sys else "en"
     }
 
     fun lang(cr: ContentResolver): String = string(cr, ARONA_LANG, defaultLang())
+
+    /** The chibis' texts exist in Russian, English and Japanese only. */
+    fun defaultChibiLang(): String = defaultLang().takeIf { it == "ru" || it == "ja" } ?: "en"
 
     /** Calls [onChange] on the main thread whenever one of [keys] changes; returns the unregister action. */
     fun observe(context: Context, keys: Collection<String>, onChange: () -> Unit): () -> Unit {

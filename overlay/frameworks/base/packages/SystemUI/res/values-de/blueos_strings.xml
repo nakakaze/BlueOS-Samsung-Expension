@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     German: only texts that differ from the English ones. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="blueos_eq_idle">Stille</string>
+    <string name="blueos_eq_idle_d">Spiel etwas Musik</string>
+    <string name="blueos_toggles_label_flashlight">Taschenlampe</string>
+    <string name="blueos_toggles_label_dnd">Lautlos</string>
+    <string name="blueos_toggles_label_rotate">Drehen</string>
+    <string name="blueos_toggles_label_dark">Dunkel</string>
+    <string name="blueos_toggles_label_saver">Sparen</string>
+    <string name="blueos_lock_conversation">Gespräch mit Charakter</string>
+    <string name="blueos_lock_conversation_stop">Gespräch mit Charakter beenden</string>
+    <string name="blueos_shutdown_greeting">Bis bald, Sensei</string>
+    <string name="blueos_reboot_greeting">Bin gleich zurück, Sensei</string>
+    <string name="blueos_greeting_morning">Guten Morgen, Sensei</string>
+    <string name="blueos_greeting_day">Guten Tag, Sensei</string>
+    <string name="blueos_greeting_evening">Guten Abend, Sensei</string>
+    <string name="blueos_greeting_night">Gute Nacht, Sensei</string>
+    <string name="blueos_slice_alarm">Wecker <xliff:g id="time" example="08:30">%1$s</xliff:g></string>
+    <string name="blueos_slice_event_now">Jetzt, bis <xliff:g id="time" example="19:00">%1$s</xliff:g></string>
+    <string name="blueos_slice_event_tomorrow">Morgen, <xliff:g id="time" example="10:00">%1$s</xliff:g></string>
+    <string name="blueos_character_volume">Charakterlautstärke</string>
+    <string name="blueos_battery_widget">Akku</string>
+    <string name="blueos_battery_widget_description">Akkustand von Handy und Kopfhörern</string>
+    <string name="blueos_battery_widget_charging">Wird geladen</string>
+    <string name="blueos_battery_widget_headphones">Kopfhörer</string>
+    <string name="blueos_battery_widget_full_in">Voll in <xliff:g id="time" example="1:20">%1$s</xliff:g></string>
+    <string name="blueos_battery_widget_full">Geladen</string>
+    <string name="blueos_media_widget">Musik</string>
+    <string name="blueos_media_widget_description">Was gerade in einer App läuft, mit Steuerung</string>
+    <string name="blueos_media_widget_idle">Es läuft nichts</string>
+    <string name="blueos_media_widget_play">Wiedergabe</string>
+    <string name="blueos_media_widget_pause">Pause</string>
+    <string name="blueos_media_widget_previous">Zurück</string>
+    <string name="blueos_media_widget_next">Weiter</string>
+    <string name="blueos_eq_bars">Equalizer: Balken</string>
+    <string name="blueos_eq_bars_description">Balken, die sich zur Musik bewegen</string>
+    <string name="blueos_eq_ring">Equalizer: Halo</string>
+    <string name="blueos_eq_ring_description">Balken rund um das Albumcover</string>
+    <string name="blueos_eq_wave">Equalizer: Welle</string>
+    <string name="blueos_eq_wave_description">Wellen, die sich zur Musik bewegen</string>
+    <string name="blueos_eq_full">Equalizer: Player</string>
+    <string name="blueos_eq_full_description">Titel, Wiedergabe/Pause und Balken</string>
+    <string name="blueos_summary_widget">Übersicht</string>
+    <string name="blueos_summary_widget_description">Begrüßung, Datum und was als Nächstes ansteht</string>
+    <string name="blueos_summary_morning">"Guten Morgen, "</string>
+    <string name="blueos_summary_day">"Guten Tag, "</string>
+    <string name="blueos_summary_evening">"Guten Abend, "</string>
+    <string name="blueos_summary_night">"Gute Nacht, "</string>
+    <string name="blueos_toggles_widget">Schnellschalter</string>
+    <string name="blueos_toggles_widget_description">Taschenlampe, Nicht stören, automatisches Drehen, dunkles Design, Energiesparmodus</string>
+    <string name="blueos_toggles_flashlight">Taschenlampe</string>
+    <string name="blueos_toggles_dnd">Nicht stören</string>
+    <string name="blueos_toggles_rotate">Automatisch drehen</string>
+    <string name="blueos_toggles_dark">Dunkles Design</string>
+    <string name="blueos_toggles_saver">Energiesparmodus</string>
+</resources>

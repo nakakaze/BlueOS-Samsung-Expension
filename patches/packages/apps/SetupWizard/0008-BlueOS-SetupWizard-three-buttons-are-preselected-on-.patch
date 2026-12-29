@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: BlueOS <blueos@localhost>
+Date: Tue, 29 Dec 2026 08:52:20 +0000
+Subject: [PATCH] BlueOS: SetupWizard: three buttons are preselected on a
+ monitor build
+
+---
+ .../setupwizard/settings/NavigationSettingsActivity.kt       | 5 +++++
+ .../java/org/lineageos/setupwizard/util/SetupWizardUtils.kt  | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/app/src/main/java/org/lineageos/setupwizard/settings/NavigationSettingsActivity.kt b/app/src/main/java/org/lineageos/setupwizard/settings/NavigationSettingsActivity.kt
+index d106643..beee60e 100644
+--- a/app/src/main/java/org/lineageos/setupwizard/settings/NavigationSettingsActivity.kt
++++ b/app/src/main/java/org/lineageos/setupwizard/settings/NavigationSettingsActivity.kt
+@@ -92,6 +92,11 @@ class NavigationSettingsActivity : BaseSetupWizardActivity() {
+             finishAction(RESULT_OK)
+         }
+ 
++        // BlueOS for a phone used on a monitor: a mouse can't do the back gesture
++        if (SetupWizardUtils.isMonitorBuild() && swKeysButton.visibility == View.VISIBLE) {
++            modeGroup.check(R.id.mode_sw_keys)
++        }
++
+         modeGroup.updateCheckedIcons(R.drawable.ic_check)
+ 
+         setHintRevealed(selection == NAV_BAR_MODE_GESTURAL_OVERLAY)
+diff --git a/app/src/main/java/org/lineageos/setupwizard/util/SetupWizardUtils.kt b/app/src/main/java/org/lineageos/setupwizard/util/SetupWizardUtils.kt
+index 5fd772a..a62bd4a 100644
+--- a/app/src/main/java/org/lineageos/setupwizard/util/SetupWizardUtils.kt
++++ b/app/src/main/java/org/lineageos/setupwizard/util/SetupWizardUtils.kt
+@@ -145,8 +145,11 @@ object SetupWizardUtils {
+     fun isPackageInstalled(context: Context, packageName: String): Boolean =
+         runCatching { context.packageManager.getPackageInfo(packageName, GET_ACTIVITIES) }.isSuccess
+ 
++    /** BlueOS: built for a phone that is used on a monitor with a mouse (vendor/blueos/ports/x1s, MONITOR=1) */
++    fun isMonitorBuild(): Boolean = SystemProperties.getBoolean("ro.blueos.monitor", false)
++
+     fun enableGesturalNavigation(context: Context) {
+-        if (isManagedProfile(context)) {
++        if (isManagedProfile(context) || isMonitorBuild()) {
+             return
+         }
+         if (!isPackageInstalled(context, NAV_BAR_MODE_GESTURAL_OVERLAY)) {
+-- 
+2.43.0
+

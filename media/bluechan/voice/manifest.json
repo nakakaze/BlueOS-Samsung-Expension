@@ -10,9 +10,10 @@
     "zh",
     "ja",
     "ko",
-    "hi"
+    "hi",
+    "de"
   ],
-  "line_count": 105,
+  "line_count": 120,
   "lines": [
     {
       "locale": "ru",
@@ -958,6 +959,141 @@
       "audio": "hi/fall_02.ogg",
       "duration_ms": 2480,
       "sha256": "69ea6670cd9468acd4f5c9b21ab463991ef04324a94a8d5a2f85c453d2850713"
+    },
+    {
+      "locale": "de",
+      "event": "tap",
+      "key": "tap_01",
+      "text": "Oh. Ich war in Gedanken.",
+      "audio": "en/tap_01.ogg",
+      "duration_ms": 2160,
+      "sha256": "3ab86d6792522b56a2bb04cd959cce8c3c7d26e1371191dba3717789d2378795"
+    },
+    {
+      "locale": "de",
+      "event": "tap",
+      "key": "tap_02",
+      "text": "Mhm. Hab ich gemerkt.",
+      "audio": "en/tap_02.ogg",
+      "duration_ms": 2080,
+      "sha256": "848bef57e094e728531bf6c6dd18f67a90e2b4651f6625affb6a5ac5994753bd"
+    },
+    {
+      "locale": "de",
+      "event": "tap",
+      "key": "tap_03",
+      "text": "Ich habe kaum gezuckt.",
+      "audio": "en/tap_03.ogg",
+      "duration_ms": 2000,
+      "sha256": "1da34328bdc7a24cdae7eb19c9f0eda5b5a3eb1e17ac8fbf5a94ebfde4d23bbe"
+    },
+    {
+      "locale": "de",
+      "event": "tap",
+      "key": "tap_04",
+      "text": "Ich wäre fast eingenickt.",
+      "audio": "en/tap_04.ogg",
+      "duration_ms": 2080,
+      "sha256": "bd7b41af2575c50c8d3bd924a63105d0a5e4597cd74a98795d8508fbb4dfffb5"
+    },
+    {
+      "locale": "de",
+      "event": "tap",
+      "key": "tap_05",
+      "text": "Ruhig. Ich rede nur mit mir selbst.",
+      "audio": "en/tap_05.ogg",
+      "duration_ms": 3360,
+      "sha256": "a8bfe81757dd323d3edfbe335ac49420f09532ab8f4a96551d31df8e2975a89d"
+    },
+    {
+      "locale": "de",
+      "event": "tap",
+      "key": "tap_06",
+      "text": "Lass dir Zeit. Ich warte.",
+      "audio": "en/tap_06.ogg",
+      "duration_ms": 2080,
+      "sha256": "4c94b92fbad12fb555a47cac9f7ec35d4b21d834612f13fba9932a978a67fccd"
+    },
+    {
+      "locale": "de",
+      "event": "pat",
+      "key": "pat_01",
+      "text": "Uh, das kitzelt!",
+      "audio": "en/pat_01.ogg",
+      "duration_ms": 2080,
+      "sha256": "c234a653c18c0ddb46085ac0265ae459f2c58a22fba23eb5c7f0e9ce63b57975"
+    },
+    {
+      "locale": "de",
+      "event": "pat",
+      "key": "pat_02",
+      "text": "Du bist so sanft.",
+      "audio": "en/pat_02.ogg",
+      "duration_ms": 1920,
+      "sha256": "c58167ac1de8151611369f0161f61eac49cc0ffa5ed1770db1c01e218d3fcd82"
+    },
+    {
+      "locale": "de",
+      "event": "pat",
+      "key": "pat_03",
+      "text": "Oh … das fühlt sich schön an.",
+      "audio": "en/pat_03.ogg",
+      "duration_ms": 2560,
+      "sha256": "87467ff5a2d945c8bc7e7d22f13991459e11f6b10ec3422226c50ae49374cb23"
+    },
+    {
+      "locale": "de",
+      "event": "pat",
+      "key": "pat_04",
+      "text": "Schau! Mein Pony steht ab!",
+      "audio": "en/pat_04.ogg",
+      "duration_ms": 2720,
+      "sha256": "5954e0b2daab1f7ac09c3aa2cecb3cdbe660c8267693fcb1284f4e287da6cbe2"
+    },
+    {
+      "locale": "de",
+      "event": "pat",
+      "key": "pat_05",
+      "text": "Noch einmal? Ich verrate es niemandem.",
+      "audio": "en/pat_05.ogg",
+      "duration_ms": 2960,
+      "sha256": "598e83cd4b461b47a9ac4a80b348cb9169a8520f64e51a58813e86ac185ca856"
+    },
+    {
+      "locale": "de",
+      "event": "shake",
+      "key": "shake_01",
+      "text": "Hey, vorsichtig.",
+      "audio": "en/shake_01.ogg",
+      "duration_ms": 1520,
+      "sha256": "29c70f81a7e06b733bd4743e881d10a41992c4738dd6ba2118d55d2ab16d76dc"
+    },
+    {
+      "locale": "de",
+      "event": "shake",
+      "key": "shake_02",
+      "text": "Uff. Das hat gerüttelt.",
+      "audio": "en/shake_02.ogg",
+      "duration_ms": 2240,
+      "sha256": "42670c6c28ac6673f775383dd987be3f1823d8d578bfb275f1e0f45fbeb5c2a3"
+    },
+    {
+      "locale": "de",
+      "event": "fall",
+      "key": "fall_01",
+      "text": "Huch! Alles in Ordnung?",
+      "audio": "en/fall_01.ogg",
+      "duration_ms": 2080,
+      "sha256": "13ef8c4c54d2b2d9361943ec12cafefc9ffb2adeed38184c458d599d4c7a857e"
+    },
+    {
+      "locale": "de",
+      "event": "fall",
+      "key": "fall_02",
+      "text": "Tja … das war eine Landung.",
+      "audio": "en/fall_02.ogg",
+      "duration_ms": 2480,
+      "sha256": "e6a2b42ff3e02eda7e3b7baafc31ec59cb18283697c019bc1fca221e43de095c"
     }
   ]
 }

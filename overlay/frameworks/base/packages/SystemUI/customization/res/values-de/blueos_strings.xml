@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     German: only texts that differ from the English ones. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="clock_blueos_fastfetch_description">Anpassbare Fastfetch-Terminaluhr (normale, Mono-, Retro- oder Moe-Ziffern)</string>
+    <string name="clock_blueos_fastfetch_moe_description">Fastfetch-Terminaluhr mit Charakter-Ziffern</string>
+    <string name="clock_blueos_schale_description">Taktische BlueOS-HUD-Uhr mit Halo-Telemetrie und Begrüßung</string>
+    <string name="clock_blueos_chrono_description">Schlichtes Zifferblatt, analog und digital, mit Akkuring</string>
+    <string name="clock_blueos_editorial_description">Kräftige Magazin-Typografie mit gefüllten und umrandeten Ziffern</string>
+    <string name="clock_blueos_matrix_description">Präzise LED-Punktmatrix-Uhr mit wählbaren Formen</string>
+    <string name="blueos_clock_greeting_morning">Guten Morgen, Sensei</string>
+    <string name="blueos_clock_greeting_day">Guten Tag, Sensei</string>
+    <string name="blueos_clock_greeting_evening">Guten Abend, Sensei</string>
+    <string name="blueos_clock_greeting_night">Gute Nacht, Sensei</string>
+    <string name="clock_blueos_halo_description">BlueOS-Uhr mit Halo</string>
+    <string name="clock_blueos_moe_description">Mädchen, die die Ziffern halten</string>
+</resources>

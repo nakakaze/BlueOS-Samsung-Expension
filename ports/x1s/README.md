@@ -113,6 +113,30 @@ USB cable.
 ```
 cd ~/android/blueos/out/target/product/x1s && explorer.exe .
 ```
+After `git pull` in the clone, `build.sh build` also brings `vendor/blueos` up to date; a full `sync` isn't needed.
+
+This copy of BlueOS also speaks German: menus, widgets, assistant and what the characters say. Their voices are the same as
+before. The chibis' texts exist only in Russian, English and Japanese; on a German phone they are English.
+
+### A phone with a broken screen: `MONITOR=1`
+For a phone that is used on a monitor with a mouse, or from the computer with
+[scrcpy](https://github.com/Genymobile/scrcpy):
+```
+MONITOR=1 ~/blueos-port/ports/x1s/build.sh build
+```
+- Your computer may use `adb` (and so scrcpy) from the first start on. Without this, Android asks on the phone's screen.
+  The script puts the public key of the Windows `adb` into the build: run `adb devices` in PowerShell once before, so
+  that the key exists. If it isn't found, name it: `ADB_KEY=<path of adbkey.pub>`.
+- A monitor on the USB-C port shows the phone's screen as soon as it is plugged in. LineageOS would ask on the phone
+  first, and then offer an empty desktop. Settings → Connected devices switches to the desktop.
+- The setup preselects three navigation buttons: a mouse can't do the back gesture.
+
+**Don't give such a build to anyone**: your computer could control their phone. A build without `MONITOR=1` takes it all
+out again.
+
+It doesn't help before BlueOS runs: unlocking the bootloader, Download mode and the recovery are shown on the phone's own
+screen only, as far as known, and **unlocking erases the phone**. Don't start if you can't see or touch anything there.
+
 The build is signed with Android's public test keys: fine for your own phone. To share builds, sign them with your own
 keys ([BUILDING.md](../../docs/BUILDING.md), «Signing»).
 
@@ -151,8 +175,10 @@ Besides the list in [PORTING.md](../../docs/PORTING.md):
 - **Fingerprint:** the sensor is under the screen: check unlocking with a character or a Lobby on the lock screen.
 - **eSIM:** the LineageOS wiki lists it as a known limitation of this phone.
 
-## What was checked (2026-12-25)
-- All BlueOS 1.1.1 patches apply on the revisions in `blueos-pinned.xml` (177 of 177).
+## What was checked (2026-12-25, `MONITOR=1` on 2026-12-29)
+- `MONITOR=1`: the settings and the key were followed through the Android 17 sources, and the script's part was run with a
+  made-up key. Not built, not tried on a phone or with a monitor.
+- All BlueOS 1.1.1 patches apply on the revisions in `blueos-pinned.xml` (177 of 177), and the five added after them.
 - `apply-x1s-fixes.sh` on `device/samsung/x1s` `0444995`, twice in a row.
 - Every repository in `x1s.xml` has the branch it asks for.
 - `build.sh`: the check and the download, for a few of the repositories but with the whole LineageOS manifest (no

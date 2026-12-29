@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: BlueOS <blueos@localhost>
+Date: Tue, 29 Dec 2026 08:52:19 +0000
+Subject: [PATCH] BlueOS: ThemePicker: German reply texts
+
+---
+ res/values/blueos_07_strings.xml                            | 1 +
+ .../android/customization/blueos/BlueOSSettingsActivity.kt  | 6 +++---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/res/values/blueos_07_strings.xml b/res/values/blueos_07_strings.xml
+index 9ed7b25..4776374 100644
+--- a/res/values/blueos_07_strings.xml
++++ b/res/values/blueos_07_strings.xml
+@@ -45,6 +45,7 @@
+     <string name="blueos_s_lang_ja">日本語</string>
+     <string name="blueos_s_lang_hi">हिन्दी</string>
+     <string name="blueos_s_lang_es">Español</string>
++    <string name="blueos_s_lang_de">Deutsch</string>
+     <string name="blueos_s_notif">Notices notifications</string>
+     <string name="blueos_s_notif_d">A bubble only, no sound — the system has its own</string>
+     <string name="blueos_s_h_more">More</string>
+diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
+index c250dfa..c6d671b 100644
+--- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
++++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
+@@ -257,7 +257,7 @@ class BlueOSSettingsActivity : Activity() {
+                 R.string.blueos_s_lang_ru to "ru", R.string.blueos_s_lang_en to "en",
+                 R.string.blueos_s_lang_zh to "zh", R.string.blueos_s_lang_ko to "ko",
+                 R.string.blueos_s_lang_ja to "ja", R.string.blueos_s_lang_hi to "hi",
+-                R.string.blueos_s_lang_es to "es"),
++                R.string.blueos_s_lang_es to "es", R.string.blueos_s_lang_de to "de"),
+                 sub = true, dep = text, hide = true),
+             Item.Sw(K.BUBBLE_FOLLOW, R.string.blueos_s_bubble_follow, R.string.blueos_s_bubble_follow_d, sub = true, dep = text, hide = true),
+             Item.Sw(K.ARONA_NOTIF, R.string.blueos_s_notif, R.string.blueos_s_notif_d),
+@@ -1023,11 +1023,11 @@ class BlueOSSettingsActivity : Activity() {
+                 R.string.blueos_s_chibi_sound_off to 0), dep = shown, hide = true),
+             Item.Sw(K.CHIBI_TALK, R.string.blueos_s_chibi_talk, R.string.blueos_s_chibi_talk_d,
+                 dep = { shown() && int(K.CHIBI_SOUND) == 2 }, hide = true),
+-            Item.ChoiceStr(K.CHIBI_LANG, "ru", R.string.blueos_s_chibi_lang, listOf(
++            Item.ChoiceStr(K.CHIBI_LANG, K.defaultChibiLang(), R.string.blueos_s_chibi_lang, listOf(
+                 R.string.blueos_s_lang_ru to "ru", R.string.blueos_s_lang_en to "en", R.string.blueos_s_lang_ja to "ja",
+                 R.string.blueos_s_chibi_lang_none to "none"), dep = { shown() && int(K.CHIBI_SOUND) == 2 }, hide = true),
+             Item.Sw(K.BUBBLE_FOLLOW, R.string.blueos_s_bubble_follow, R.string.blueos_s_bubble_follow_d, sub = true,
+-                dep = { shown() && int(K.CHIBI_SOUND) == 2 && K.string(contentResolver, K.CHIBI_LANG, "ru") != "none" }, hide = true),
++                dep = { shown() && int(K.CHIBI_SOUND) == 2 && K.string(contentResolver, K.CHIBI_LANG, K.defaultChibiLang()) != "none" }, hide = true),
+         )
+     }
+ 
+-- 
+2.43.0
+

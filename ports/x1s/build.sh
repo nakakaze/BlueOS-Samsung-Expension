@@ -12,6 +12,8 @@
 #           GAPPS=0 (no Google Play),
 #           FORCE=1 (go on although the computer looks too small),
 #           WSL_DISK=/mnt/d (the Windows drive WSL's disk is on, if it isn't C:)
+#           MONITOR=1 (for a phone with a broken screen, used on a monitor or from this computer; README.md),
+#           ADB_KEY=<this computer's adbkey.pub> (with MONITOR=1, if the script doesn't find it)
 set -eo pipefail
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -24,7 +26,7 @@ say() { printf '\n== %s\n' "$*"; }
 die() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 too_small() { [ "$FORCE" = 1 ] && echo "WARNING: $*" || die "$* (FORCE=1 to go on anyway)"; }
 
-case "$STEP" in all|check|sync|build) ;; *) sed -n '3,16p' "$0"; exit 1 ;; esac
+case "$STEP" in all|check|sync|build) ;; *) sed -n '3,18p' "$0"; exit 1 ;; esac
 
 ram=$(awk '/^MemTotal/ {printf "%d", $2/1048576 + 0.5}' /proc/meminfo)
 swap=$(awk '/^SwapTotal/ {printf "%d", $2/1048576 + 0.5}' /proc/meminfo)
@@ -140,17 +142,52 @@ XML
     env -u ANDROID_BUILD_TOP vendor/blueos/ports/x1s/apply-x1s-fixes.sh
 }
 
-# A newer copy of this script can pin more projects: get only those, without updating the rest of LineageOS
+# A newer copy of this script can come with newer BlueOS changes or pin more projects: get only those, without updating
+# the rest of LineageOS
 update_pins() {
     local path rev old=()
+    [ "$(git -C vendor/blueos rev-parse HEAD)" = "$(git -C "$REPO" rev-parse HEAD)" ] || old+=(vendor/blueos)
     cp "$REPO/manifests/blueos-pinned.xml" .repo/local_manifests/
     while read -r path rev; do
         git -C "$path" merge-base --is-ancestor "$rev" HEAD 2>/dev/null || old+=("$path")
     done < <(sed -n 's/.*<extend-project .* path="\([^"]*\)" revision="\([^"]*\)".*/\1 \2/p' "$REPO/manifests/blueos-pinned.xml")
     [ ${#old[@]} != 0 ] || return 0
-    say "Getting the pinned revision of: ${old[*]}"
+    say "Getting the right revision of: ${old[*]}"
     repo sync -c --force-sync --no-manifest-update --retry-fetches=3 "${old[@]}" ||
         die "that download failed: check the internet connection and run this again"
+}
+
+# MONITOR=1: this computer may use adb from the first start on, without the question on the phone's screen; a monitor
+# shows the phone's screen as soon as it is plugged in; three navigation buttons are preselected
+monitor() {
+    local mk=vendor/extra/blueos-monitor.mk pub=vendor/extra/blueos-adbkey.pub key=$ADB_KEY home
+    if [ "$MONITOR" != 1 ]; then
+        rm -f $mk $pub
+        return 0
+    fi
+    if [ -z "$key" ] && grep -qi microsoft /proc/version; then
+        # The phone is plugged into Windows, so it is the Windows adb that needs the access
+        home=$(cd "${WSL_DISK:-/mnt/c}" && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r') || true
+        [ -z "$home" ] || key=$(wslpath "$home")/.android/adbkey.pub
+    fi
+    key=${key:-$HOME/.android/adbkey.pub}
+    [ -f "$key" ] || die "MONITOR=1 needs the public adb key of the computer that will control the phone, and $key isn't there. Run «adb devices» once on that computer, or tell where the key is: ADB_KEY=<path of adbkey.pub>"
+    # The public key only: one line that starts with QAAAA. The private one (adbkey) must never get into a build
+    [ "$(grep -c . "$key")" = 1 ] && grep -q '^QAAAA[A-Za-z0-9+/=]\{500,\}' "$key" ||
+        die "$key is not a public adb key (adbkey.pub)"
+    mkdir -p vendor/extra
+    cut -d' ' -f1 "$key" | tr -d '\r' | sed 's/$/ monitor/' > $pub
+    cat > $mk <<'MK'
+# Written by vendor/blueos/ports/x1s/build.sh (MONITOR=1); removed again by a build without it
+PRODUCT_ADB_KEYS := vendor/extra/blueos-adbkey.pub
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.blueos.monitor=true \
+    persist.sys.usb.config=adb \
+    persist.sys.display.enable_on_connect.external=true
+MK
+    grep -qsF blueos-monitor.mk vendor/extra/product.mk ||
+        echo '$(call inherit-product-if-exists, vendor/extra/blueos-monitor.mk)' >> vendor/extra/product.mk
+    say "Monitor build: the computer with the key $key can control the phone. Don't give this build to anyone"
 }
 
 build() {
@@ -159,6 +196,7 @@ build() {
     grep -q 'TARGET_SCREEN_DENSITY := 560' device/samsung/x1s/BoardConfig.mk ||
         env -u ANDROID_BUILD_TOP vendor/blueos/ports/x1s/apply-x1s-fixes.sh
     update_pins
+    monitor
 
     local jobs=$JOBS
     if [ -z "$jobs" ]; then
@@ -197,6 +235,12 @@ build() {
     zip=$(find "$out" -maxdepth 1 -name 'BlueOS-*-x1s-*.zip' -newermt "@$start" | sort | tail -1)
     [ -n "$zip" ] || zip=$(ls -t "$out"/BlueOS-*-x1s-*.zip 2>/dev/null | head -1) || true
     [ -n "$zip" ] && [ -f "$out/recovery.img" ] || die "the build finished, but there is no zip or recovery.img in $out"
+    if [ "$MONITOR" = 1 ]; then
+        cmp -s "$out/product/etc/security/adb_keys" vendor/extra/blueos-adbkey.pub &&
+            grep -qx 'persist.sys.usb.config=adb' "$out/product/etc/build.prop" ||
+            die "the build finished, but the adb key is not in it: don't install it on a phone with a broken screen"
+        echo "The adb key of your computer is in the build."
+    fi
     say "Done. For the phone (README.md, «Install»):"
     ls -lh "$zip" "$out/recovery.img"
 }

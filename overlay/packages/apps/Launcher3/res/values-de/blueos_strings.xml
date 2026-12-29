@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     German: only texts that differ from the English ones. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="blueos_widget_bluechan_status">Bereit, wenn du es bist.</string>
+    <string name="blueos_dialog_title">Gespräch</string>
+    <string name="blueos_dialog_back">Zurück</string>
+    <string name="blueos_dialog_settings">Spracheinstellungen</string>
+    <string name="blueos_dialog_ready">Bereit zum Reden</string>
+    <string name="blueos_dialog_hello_arona">Sensei, schön, dass du da bist! Worüber wollen wir reden?</string>
+    <string name="blueos_dialog_hello_plana">Ich höre zu, Sensei. Womit fangen wir an?</string>
+    <string name="blueos_dialog_input">Nachricht oder erkannte Sprache</string>
+    <string name="blueos_dialog_record">Sprechen</string>
+    <string name="blueos_dialog_record_done">Fertig</string>
+    <string name="blueos_dialog_send">Senden</string>
+    <string name="blueos_dialog_stop">Stopp</string>
+    <string name="blueos_dialog_cloud">ElevenLabs erhält die Sprachaufnahme und die Antwort, die gesprochen werden soll. Der gewählte Chat-Anbieter erhält die Abschrift und die letzten Nachrichten. Der gewählte Suchdienst erhält Suchanfragen, wenn die Suche eingeschaltet ist. Die Schlüssel bleiben im geschützten Speicher dieses Handys.</string>
+    <string name="blueos_dialog_deepseek">API-Schlüssel von DeepSeek oder Lebrel</string>
+    <string name="blueos_dialog_eleven">ElevenLabs-API-Schlüssel</string>
+    <string name="blueos_dialog_voice_arona">Stimmen-ID von Arona</string>
+    <string name="blueos_dialog_voice_plana">Stimmen-ID von Plana</string>
+    <string name="blueos_dialog_saved_key">%1$s (gespeichert)</string>
+    <string name="blueos_dialog_save">Speichern</string>
+    <string name="blueos_dialog_clear">Schlüssel entfernen</string>
+    <string name="blueos_dialog_keystore">Kein Zugriff auf den geschützten Schlüsselspeicher. Gib deine Schlüssel neu ein.</string>
+    <string name="blueos_dialog_need_keys">Gib beide API-Schlüssel ein, um anzufangen.</string>
+    <string name="blueos_dialog_invalid_key">Prüfe das Format des API-Schlüssels.</string>
+    <string name="blueos_dialog_invalid_voices">Prüfe die Stimmen-IDs von ElevenLabs.</string>
+    <string name="blueos_dialog_no_mic">Erlaube der Startbildschirm-App das Mikrofon, um zu sprechen.</string>
+    <string name="blueos_dialog_mic_error">Aufnahme nicht möglich. Prüfe das Mikrofon.</string>
+    <string name="blueos_dialog_no_speech">Das habe ich nicht verstanden. Sprich noch einmal oder tippe eine Nachricht.</string>
+    <string name="blueos_dialog_listening">Ich höre zu …</string>
+    <string name="blueos_dialog_recognizing">Sprache wird erkannt …</string>
+    <string name="blueos_dialog_thinking">Ich denke nach …</string>
+    <string name="blueos_dialog_preparing">Die Antwort wird vorbereitet …</string>
+    <string name="blueos_dialog_speaking">Ich spreche …</string>
+    <string name="blueos_dialog_confirm">Wecker stellen</string>
+    <string name="blueos_dialog_decline">Abbrechen</string>
+    <string name="blueos_dialog_declined">Wecker abgebrochen.</string>
+    <string name="blueos_dialog_past">Diese Zeit ist schon vorbei, Sensei. Wann soll ich den Wecker stellen?</string>
+    <string name="blueos_dialog_alarm_once">Einmaliger Wecker · %1$s</string>
+    <string name="blueos_dialog_alarm_weekly">Wöchentlicher Wecker · zuerst %1$s</string>
+    <string name="blueos_dialog_alarm_ready">Warte auf Bestätigung des Weckers</string>
+    <string name="blueos_dialog_alarm_saving">Wecker wird gestellt …</string>
+    <string name="blueos_dialog_alarm_arona">Fertig, Sensei! Der Wecker ist auf %1$s gestellt.</string>
+    <string name="blueos_dialog_alarm_plana">Bestätigt, Sensei. Wecker geplant für %1$s.</string>
+    <string name="blueos_dialog_alarm_failed">Die Uhr-App konnte den Wecker nicht bestätigen. Sieh in der Uhr-App nach.</string>
+    <string name="blueos_dialog_recognizing_service">Spracherkennung von ElevenLabs</string>
+    <string name="blueos_dialog_speech_service">Stimme von ElevenLabs</string>
+    <string name="blueos_dialog_http_error">%1$s meldet HTTP %2$d. Prüfe deinen Schlüssel und den Kontozugriff.</string>
+    <string name="blueos_dialog_network_error">Keine gültige Antwort von %1$s. Versuch es noch einmal.</string>
+    <string name="blueos_dialog_action_failed">Das konnte ich nicht erledigen, Sensei.</string>
+    <string name="blueos_dialog_action_pending">Der Befehl wird ausgeführt …</string>
+    <string name="blueos_dialog_alarm_stopped">Ich habe den klingelnden Wecker gestoppt, Sensei.</string>
+    <string name="blueos_dialog_choose_voice">Aus ElevenLabs auswählen</string>
+    <string name="blueos_dialog_followup">Ich höre auf deine nächste Nachricht …</string>
+    <string name="blueos_dialog_hands_free">Freihändiges Gespräch</string>
+    <string name="blueos_dialog_hands_free_stop">Gespräch beenden</string>
+    <string name="blueos_dialog_local_language_missing">Die russische Offline-Erkennung ließ sich nicht starten. Du kannst trotzdem auf „Sprechen“ tippen.</string>
+    <string name="blueos_dialog_media_sent">An den Mediaplayer gesendet</string>
+    <string name="blueos_dialog_no_local_recognizer">Offline-Spracherkennung ist nicht verfügbar. Du kannst trotzdem auf „Sprechen“ tippen.</string>
+    <string name="blueos_dialog_no_music">Gerade läuft nichts, Sensei.</string>
+    <string name="blueos_dialog_no_ringing_alarm">Es klingelt kein Wecker, Sensei.</string>
+    <string name="blueos_dialog_no_voices">In diesem ElevenLabs-Arbeitsbereich gibt es keine eigenen Stimmen.</string>
+    <string name="blueos_dialog_search_unavailable">Trag in den Spracheinstellungen einen Schlüssel von Tavily oder Brave Search oder eine SearXNG-Adresse ein, Sensei.</string>
+    <string name="blueos_dialog_searching">Ich suche im Internet …</string>
+    <string name="blueos_dialog_stopwatch_started">Die Stoppuhr läuft, Sensei.</string>
+    <string name="blueos_dialog_stopwatch_paused">Die Stoppuhr ist angehalten, Sensei.</string>
+    <string name="blueos_dialog_stopwatch_reset">Die Stoppuhr ist zurückgesetzt, Sensei.</string>
+    <string name="blueos_dialog_timer_started">Der Timer läuft, Sensei.</string>
+    <string name="blueos_dialog_app_opened">Ich öffne die App, Sensei.</string>
+    <string name="blueos_dialog_app_not_found">Diese App habe ich auf dem Handy nicht gefunden, Sensei.</string>
+    <string name="blueos_dialog_builtin_search">Eingebaute Suche</string>
+    <string name="blueos_dialog_alarm_arona_named">Fertig, Sensei! Der Wecker „%2$s“ ist auf %1$s gestellt.</string>
+    <string name="blueos_dialog_alarm_plana_named">Bestätigt, Sensei. Der Wecker „%2$s“ ist geplant für %1$s.</string>
+    <string name="blueos_dialog_voice_access">Erlaube diesem Schlüssel den Lesezugriff auf Stimmen oder gib die Stimmen-ID von Hand ein.</string>
+    <string name="blueos_dialog_voice_library">Meine ElevenLabs-Stimmen</string>
+    <string name="blueos_dialog_voice_list_error">ElevenLabs konnte deine Stimmen nicht laden.</string>
+    <string name="blueos_dialog_wait_wake">Sag „Okay, Arona“ oder „Okay, Plana“</string>
+    <string name="blueos_dialog_search_key">Schlüssel für Tavily oder Brave Search (optional)</string>
+    <string name="blueos_dialog_search_service">Internetsuche</string>
+    <string name="blueos_dialog_provider">Gesprächsmodell</string>
+    <string name="blueos_dialog_provider_url">HTTPS-Adresse der API (optional)</string>
+    <string name="blueos_dialog_provider_key">API-Schlüssel fürs Gespräch</string>
+    <string name="blueos_dialog_provider_model">Modell-ID</string>
+    <string name="blueos_dialog_provider_invalid_url">Gib die HTTPS-Basisadresse dieser API ein.</string>
+    <string name="blueos_dialog_provider_invalid_model">Gib die Modell-ID ein, die der Anbieter anzeigt.</string>
+    <string name="blueos_dialog_provider_reenter">Gib den Schlüssel für die neue API-Adresse ein.</string>
+    <string name="blueos_dialog_agentrouter">AgentRouter verwenden</string>
+    <string name="blueos_dialog_preferences">Gesprächseinstellungen</string>
+    <string name="blueos_dialog_start_section">Ein Gespräch beginnen</string>
+    <string name="blueos_dialog_voices_section">Stimmen</string>
+    <string name="blueos_dialog_connections_section">Verbindungen</string>
+    <string name="blueos_dialog_launch_choice">Freihändig starten</string>
+    <string name="blueos_dialog_launch_summary">Beim Öffnen des Gesprächs auf „Okay, Arona“ oder „Okay, Plana“ hören.</string>
+    <string name="blueos_dialog_idle_title">Ein Gespräch beenden</string>
+    <string name="blueos_dialog_idle_description">Nach 45 Sekunden Stille oder wenn du darum bittest.</string>
+    <string name="blueos_dialog_lock_enable">Auf dem Sperrbildschirm</string>
+    <string name="blueos_dialog_lock_description">Nach dem ersten Entsperren ein Mikrofon neben dem Charakter zeigen.</string>
+    <string name="blueos_dialog_lock_unlock">Entsperre das Handy, um das zu verwenden.</string>
+    <string name="blueos_dialog_lock_permission">Erlaube den Mikrofonzugriff, während das Handy entsperrt ist.</string>
+    <string name="blueos_dialog_connected">Schlüssel gespeichert</string>
+    <string name="blueos_dialog_not_connected">Verbinden</string>
+    <string name="blueos_dialog_tts_settings">Erkennung und Stimme</string>
+    <string name="blueos_dialog_search_settings">Internetsuche</string>
+    <string name="blueos_dialog_voice_manually">Stimmen-ID von Hand eingeben</string>
+    <string name="blueos_dialog_voice_id_help">Für eine Stimme, die nicht in der Liste steht</string>
+    <string name="blueos_dialog_voice_selected">Eigene Stimme ausgewählt</string>
+    <string name="blueos_dialog_searx_help">SearXNG hat Vorrang, wenn du eine Serveradresse einträgst. Schalte auf dem Server JSON ein.</string>
+    <string name="blueos_dialog_searx_url">HTTPS-Adresse von SearXNG (ohne API-Schlüssel)</string>
+    <string name="blueos_dialog_wake_title">Sprachaktivierung</string>
+    <string name="blueos_dialog_wake_summary">Der BlueOS-Assistent erkennt „Okay, Arona“, „Okay, Plana“ oder „Okay, Blue-chan“ auf dem Startbildschirm, direkt auf dem Handy.</string>
+    <string name="blueos_dialog_wake_notification">Auf dem Startbildschirm verfügbar</string>
+    <string name="blueos_dialog_local_preparing">Offline-Spracherkennung wird vorbereitet …</string>
+    <string name="blueos_dialog_native_alarm_confirmation">Diesen Wecker stellen: %1$s? Du kannst ihm einen Namen geben oder mit Ja bestätigen.</string>
+    <string name="blueos_dialog_native_alarm_named">Diesen Wecker stellen: %1$s, mit dem Namen %2$s? Sag Ja zum Bestätigen.</string>
+    <string name="blueos_dialog_alarm_cancelled">Wecker gelöscht, Sensei.</string>
+    <string name="blueos_dialog_alarm_cancelled_named">Wecker „%1$s“ gelöscht, Sensei.</string>
+    <string name="blueos_dialog_alarms_cancelled_all">Alle Wecker gelöscht, Sensei.</string>
+    <string name="blueos_dialog_alarm_not_found">Ich habe keinen passenden Wecker gefunden, Sensei.</string>
+    <string name="blueos_dialog_timer_cancelled">Timer beendet, Sensei.</string>
+    <string name="blueos_dialog_no_active_timer">Gerade läuft kein Timer, Sensei.</string>
+    <string name="blueos_dialog_load_models">Modelle laden</string>
+    <string name="blueos_dialog_loading_models">Wird geladen …</string>
+    <string name="blueos_dialog_model_catalog">Verfügbare Modelle</string>
+    <string name="blueos_dialog_provider_model_key">Gib den API-Schlüssel für diesen Anbieter ein.</string>
+    <string name="blueos_dialog_models_access">Der Anbieter hat den Zugriff verweigert (HTTP %1$d). Prüfe API-Schlüssel und Berechtigungen.</string>
+    <string name="blueos_dialog_models_unsupported">Der Anbieter hat keine Modellliste geliefert (HTTP %1$d). Du kannst die Modell-ID von Hand eingeben.</string>
+    <string name="blueos_dialog_models_http">Der Anbieter meldete HTTP %1$d beim Laden der Modelle.</string>
+    <string name="blueos_dialog_models_error">Die Modellliste ließ sich nicht laden. Prüfe die API-Adresse und die Verbindung.</string>
+    <string name="blueos_dialog_no_models">Der Anbieter hat eine leere Liste geliefert.</string>
+    <string name="blueos_voice_permissions">Aktionen des Assistenten</string>
+    <string name="blueos_voice_permissions_help">Erlaube den Zugriff für die Aktionen, die du nutzt</string>
+    <string name="blueos_voice_calendar">Kalender</string>
+    <string name="blueos_voice_calendar_help">Termine per Sprache lesen und ändern</string>
+    <string name="blueos_voice_contacts">Kontakte und Anrufe</string>
+    <string name="blueos_voice_contacts_help">Einen Kontakt finden und nach Bestätigung anrufen</string>
+    <string name="blueos_voice_files">Heruntergeladene PDFs finden</string>
+    <string name="blueos_voice_files_help">Dateizugriff für die Suche in Downloads erlauben</string>
+    <string name="blueos_voice_reminders">BlueOS-Erinnerungen</string>
+    <string name="blueos_voice_reminders_help">Benachrichtigungen für Erinnerungen zeigen</string>
+    <string name="blueos_voice_exact">Genaue Zeit</string>
+    <string name="blueos_voice_exact_help">Genaue Erinnerungen und geplante Aktionen erlauben</string>
+    <string name="blueos_voice_location">Standort</string>
+    <string name="blueos_voice_location_help">Einen Ort mit Namen am aktuellen Standort speichern</string>
+    <string name="blueos_voice_location_background">Erinnerungen an Orten</string>
+    <string name="blueos_voice_location_background_help">Standort im Hintergrund erlauben, für Erinnerungen beim Verlassen</string>
+    <string name="blueos_voice_dnd">Nicht stören</string>
+    <string name="blueos_voice_dnd_help">Dem BlueOS-Assistenten erlauben, seine „Nicht stören“-Regel zu steuern</string>
+    <string name="blueos_voice_bluetooth">Bluetooth-Geräte</string>
+    <string name="blueos_voice_bluetooth_help">Akkustand verbundener Kopfhörer lesen</string>
+    <string name="blueos_voice_plan_confirm">Soll ich das tun? %1$s. Sag Ja zum Bestätigen.</string>
+    <string name="blueos_voice_plan_save_confirm">Diese Routine speichern? %1$s. Sag Ja zum Bestätigen.</string>
+    <string name="blueos_voice_plan_ready">Warte auf Bestätigung</string>
+    <string name="blueos_voice_plan_apply">Bestätigen</string>
+    <string name="blueos_voice_brightness">Helligkeit</string>
+    <string name="blueos_voice_brightness_help">Erlaube das Ändern der Systemeinstellungen, um die Helligkeit anzupassen</string>
+    <string name="blueos_dialog_lang_title">Sprache des Assistenten</string>
+    <string name="blueos_dialog_lang_auto">Systemsprache (%1$s)</string>
+    <string name="blueos_dialog_lang_summary">Sprache für Antworten, Vorlagen, Internetsuche und Aktivierungswörter</string>
+    <string name="blueos_dialog_templates_title">Vorlagen &amp; System-Prompt</string>
+    <string name="blueos_dialog_role_section">Rollenvorlage</string>
+    <string name="blueos_dialog_role_canon">Original (Blue Archive)</string>
+    <string name="blueos_dialog_role_canon_d">Arona &amp; Plana, wie sie in der Shittim-Truhe wirklich sind</string>
+    <string name="blueos_dialog_role_operator">Knapp und sachlich</string>
+    <string name="blueos_dialog_role_operator_d">Kurze, direkte Antworten ohne Füllwörter</string>
+    <string name="blueos_dialog_role_companion">Herzliche Begleitung</string>
+    <string name="blueos_dialog_role_companion_d">Entspannte Alltagsgespräche wie mit einer guten Freundin</string>
+    <string name="blueos_dialog_role_tutor">Lern- &amp; Sprachhilfe</string>
+    <string name="blueos_dialog_role_tutor_d">Klare Erklärungen, Beispiele und Sprachübungen</string>
+    <string name="blueos_dialog_role_coder">Technik- &amp; Programmierhilfe</string>
+    <string name="blueos_dialog_role_coder_d">Praktische Antworten zu Android, Linux und Programmieren</string>
+    <string name="blueos_dialog_role_custom">Eigener Prompt</string>
+    <string name="blueos_dialog_role_custom_d">Verwende unten deine eigene vollständige Systemanweisung</string>
+    <string name="blueos_dialog_prompt_arona">System-Prompt für Arona</string>
+    <string name="blueos_dialog_prompt_plana">System-Prompt für Plana</string>
+    <string name="blueos_dialog_prompt_default_tag">Aus Vorlage</string>
+    <string name="blueos_dialog_prompt_custom_tag">Angepasst</string>
+    <string name="blueos_dialog_prompt_hint">Beschreibe Charakter, Tonfall und Regeln …</string>
+    <string name="blueos_dialog_prompt_reset">Auf Vorlage zurücksetzen</string>
+    <string name="blueos_dialog_prompt_tools">Handy-Funktionen aktiv lassen</string>
+    <string name="blueos_dialog_prompt_tools_d">Wecker, Timer, Kalender, Internetsuche und Handy-Aktionen neben deinem Prompt erlauben</string>
+    <string name="blueos_dialog_quick_section">Schnellbefehle</string>
+    <string name="blueos_dialog_quick_add">Schnellbefehl hinzufügen</string>
+    <string name="blueos_dialog_quick_label">Beschriftung (z. B. Morgenüberblick)</string>
+    <string name="blueos_dialog_quick_prompt">Nachricht an den Assistenten</string>
+    <string name="blueos_dialog_quick_delete">Diesen Schnellbefehl löschen?</string>
+    <string name="blueos_dialog_routines_section">Gespeicherte Sprachroutinen</string>
+    <string name="blueos_dialog_routines_empty">Sag im Gespräch „Routine speichern …“, um eine anzulegen</string>
+    <string name="blueos_dialog_routine_delete">Routine „%1$s“ löschen?</string>
+    <string name="blueos_dialog_wake_section">Aktivierungswörter &amp; Offline-Sprache</string>
+    <string name="blueos_dialog_wake_extra">Weitere Aktivierungssätze</string>
+    <string name="blueos_dialog_wake_extra_d">Auch auf natürliche Begrüßungen reagieren: %1$s</string>
+    <string name="blueos_dialog_wake_custom_arona">Eigene Aktivierungssätze für Arona</string>
+    <string name="blueos_dialog_wake_custom_plana">Eigene Aktivierungssätze für Plana</string>
+    <string name="blueos_dialog_wake_custom_hint">Sätze mit Komma getrennt (z. B. Guten Morgen Arona)</string>
+    <string name="blueos_dialog_wake_custom_empty">Nicht festgelegt</string>
+    <string name="blueos_dialog_vosk_section">Offline-Sprachmodelle (Vosk)</string>
+    <string name="blueos_dialog_vosk_help">Für Aktivierungswörter und freihändiges Zuhören direkt auf dem Handy, ohne ElevenLabs. Lade hier eine Sprache herunter oder importiere sie über „Charakterdateien“.</string>
+    <string name="blueos_dialog_vosk_builtin">Eingebaut</string>
+    <string name="blueos_dialog_vosk_imported">Aus Charakterdateien importiert</string>
+    <string name="blueos_dialog_vosk_downloaded">Heruntergeladen</string>
+    <string name="blueos_dialog_vosk_missing">Nicht installiert · ca. %1$d MB</string>
+    <string name="blueos_dialog_vosk_download">Herunterladen</string>
+    <string name="blueos_dialog_vosk_downloading">Wird heruntergeladen … %1$d%%</string>
+    <string name="blueos_dialog_vosk_remove">Modell entfernen</string>
+    <string name="blueos_dialog_vosk_error">Das Sprachmodell ließ sich nicht herunterladen. Prüfe die Internetverbindung.</string>
+    <string name="blueos_dialog_vosk_open_assets">Charakterdateien öffnen</string>
+    <string name="blueos_dialog_pick_provider">Anbieter wählen</string>
+    <string name="blueos_dialog_search_hint">Suchen …</string>
+    <string name="blueos_dialog_cat_popular">Beliebt</string>
+    <string name="blueos_dialog_cat_russian">Russisch &amp; in Russland nutzbar</string>
+    <string name="blueos_dialog_cat_local">Lokal &amp; eigene</string>
+    <string name="blueos_dialog_provider_url_any">Basisadresse der API (HTTPS, im Heimnetz auch HTTP)</string>
+    <string name="blueos_dialog_provider_key_opt">API-Schlüssel (bei lokalem Server optional)</string>
+    <string name="blueos_dialog_provider_invalid_url_any">Gib eine gültige HTTPS-Adresse ein (im lokalen Netz auch HTTP).</string>
+    <string name="blueos_dialog_test_conn">Verbindung testen</string>
+    <string name="blueos_dialog_testing_conn">Wird getestet …</string>
+    <string name="blueos_dialog_test_ok">Verbunden! Antwort: %1$s</string>
+    <string name="blueos_dialog_test_fail">Verbindung fehlgeschlagen: %1$s</string>
+    <string name="blueos_dialog_tts_mode">Art der Sprachantwort</string>
+    <string name="blueos_dialog_tts_auto">Automatisch (ElevenLabs → Android-Sprachausgabe)</string>
+    <string name="blueos_dialog_tts_eleven">Nur ElevenLabs</string>
+    <string name="blueos_dialog_tts_android">Android-Sprachausgabe (kostenlos)</string>
+    <string name="blueos_dialog_tts_text">Nur Text (stumm)</string>
+    <string name="blueos_dialog_eleven_optional">ElevenLabs-API-Schlüssel (optional)</string>
+    <string name="blueos_dialog_need_llm">Richte in den Einstellungen einen Gesprächsanbieter ein, um anzufangen.</string>
+    <string name="blueos_dialog_local_dictating">Ich höre offline zu … tippe auf „Fertig“, wenn du fertig bist</string>
+    <string name="blueos_dialog_delete">Löschen</string>
+    <string name="blueos_dialog_hello_bluechan">Hallo! Ich bin da – worüber möchtest du reden?</string>
+    <string name="blueos_dialog_voice_bluechan">Stimmen-ID von Blue-chan</string>
+    <string name="blueos_dialog_alarm_bluechan">Alles klar! Dein Wecker ist für %1$s geplant.</string>
+    <string name="blueos_dialog_alarm_bluechan_named">Alles klar! Der Wecker „%2$s“ ist für %1$s geplant.</string>
+    <string name="blueos_dialog_prompt_bluechan">System-Prompt für Blue-chan</string>
+    <string name="blueos_dialog_wake_custom_bluechan">Eigene Aktivierungssätze für Blue-chan</string>
+    <string name="blueos_widget_character">Charakter</string>
+    <string name="blueos_widget_weather">Wetter</string>
+    <string name="blueos_arona_waiting">Wartet auf dich</string>
+    <string name="blueos_arona_listening">Hört Musik ♪</string>
+    <string name="blueos_arona_sleeping">Schläft</string>
+    <string name="blueos_arona_pat_me">streichle mich</string>
+    <string name="blueos_arona_shh">psst …</string>
+    <string name="blueos_weather_feels">Gefühlt %1$s</string>
+    <string name="blueos_weather_none">Keine Wetterdaten</string>
+    <string name="blueos_weather_none_hint">Stadt wählen: Hintergrund &amp; Stil → Wetter</string>
+    <string name="blueos_weather_clear">Klar</string>
+    <string name="blueos_weather_cloudy">Bewölkt</string>
+    <string name="blueos_weather_rain">Regen</string>
+    <string name="blueos_weather_snow">Schnee</string>
+    <string name="blueos_weather_storm">Gewitter</string>
+    <string name="blueos_weather_partly">Teils bewölkt</string>
+    <string name="blueos_weather_overcast">Bedeckt</string>
+    <string name="blueos_weather_fog">Nebel</string>
+    <string-array name="blueos_arona_phr_morning">
+        <item>Guten Morgen!|Frühstück ist wichtig</item>
+        <item>Wach|bereit zum Arbeiten!</item>
+        <item>Zeit für Erdbeermilch|so fängt der Morgen an</item>
+    </string-array>
+    <string-array name="blueos_arona_phr_day">
+        <item>Wartet auf dich|streichle mich</item>
+        <item>Sortiert Unterlagen|so viele davon …</item>
+        <item>Hilft gern|tipp mich an</item>
+        <item>Vermisst dich|sag mal Hallo</item>
+        <item>Trinkt Erdbeermilch|möchtest du auch?</item>
+    </string-array>
+    <string-array name="blueos_arona_phr_evening">
+        <item>Wartet auf dich|wie war dein Tag?</item>
+        <item>Ruht sich aus|streichle mich</item>
+        <item>Liest Berichte|fast fertig …</item>
+    </string-array>
+    <string-array name="blueos_arona_phr_night">
+        <item>Schläft|psst …</item>
+        <item>Träumt|… Erdbeermilch …</item>
+        <item>Döst|weck sie nicht</item>
+    </string-array>
+    <string-array name="blueos_arona_phr_music">
+        <item>Hört Musik ♪|schönes Lied!</item>
+        <item>Wiegt sich ♪|nicht im Takt, aber mit Gefühl</item>
+    </string-array>
+    <string name="blueos_arona_desk">An ihrem Schreibtisch</string>
+    <string name="blueos_arona_desk_hint">sie lässt die Beine baumeln</string>
+    <string-array name="blueos_arona_phr_desk">
+        <item>Pause!|Sensei, ruh dich mit mir aus</item>
+        <item>Im Dienst|bei Schale ist alles ruhig</item>
+        <item>Wartet auf Sensei|ich bin hier</item>
+        <item>Kurze Rast|etwas Erdbeermilch …</item>
+        <item>Bewacht den Tisch|wichtige Mission!</item>
+    </string-array>
+    <string-array name="blueos_plana_phr_morning">
+        <item>Guten Morgen, Sensei|alle Systeme normal</item>
+        <item>Verbindung steht|bereit zum Arbeiten</item>
+        <item>Erwartet Befehle|womit fangen wir an?</item>
+    </string-array>
+    <string-array name="blueos_plana_phr_day">
+        <item>In Bereitschaft|tipp mich an</item>
+        <item>Analysiert Aufgaben|es sind viele</item>
+        <item>Beobachtet|… ich spüre einen Blick</item>
+        <item>Prüft den Zeitplan|alles nach Plan</item>
+    </string-array>
+    <string-array name="blueos_plana_phr_evening">
+        <item>In Bereitschaft|wie war dein Tag?</item>
+        <item>Ruht sich aus|du darfst mich streicheln</item>
+        <item>Schreibt einen Bericht|fast fertig</item>
+    </string-array>
+    <string-array name="blueos_plana_phr_night">
+        <item>Schläft|psst …</item>
+        <item>Schlafmodus|nicht wecken</item>
+        <item>Döst|…</item>
+    </string-array>
+    <string-array name="blueos_plana_phr_music">
+        <item>Hört Musik ♪|die Melodie wird analysiert …</item>
+        <item>Wiegt sich ♪|Rhythmus erkannt</item>
+    </string-array>
+    <string name="blueos_folder_resize">Größe ändern</string>
+    <string name="blueos_multiselect">Auswählen</string>
+    <string name="blueos_qsb_round">Ecken der Leiste</string>
+    <string name="blueos_qsb_google">Google-Einstellungen</string>
+    <string name="blueos_multiselect_all">Alle auswählen</string>
+    <string name="blueos_multiselect_cancel">Abbrechen</string>
+    <string name="blueos_multiselect_distribute">Verteilen</string>
+    <string name="blueos_multiselect_remove">Entfernen</string>
+    <string name="blueos_multiselect_uninstall">Deinstallieren</string>
+    <string name="blueos_multiselect_count">Ausgewählt: %1$d</string>
+    <string name="blueos_multiselect_no_space">Auf dieser Seite ist nicht genug Platz</string>
+    <string name="blueos_multiselect_uninstall_confirm">Ausgewählte Apps deinstallieren?</string>
+    <string name="blueos_multiselect_distributed">Auf dieser Seite angeordnet</string>
+    <string name="blueos_widget_ctrl_title">Charakter-Widget</string>
+    <string name="blueos_widget_ctrl_desc">Widget-Steuerung</string>
+    <string name="blueos_widget_ctrl_character">Charakter in diesem Widget</string>
+    <string name="blueos_widget_ctrl_follow">Wie auf dem Sperrbildschirm</string>
+    <string name="blueos_widget_ctrl_talk">Reden</string>
+    <string name="blueos_widget_ctrl_sit">An den Tisch setzen</string>
+    <string name="blueos_widget_ctrl_stand">Aufstehen</string>
+    <string name="blueos_widget_ctrl_text">Text im Widget</string>
+    <string name="blueos_widget_ctrl_text_follow">Wie überall</string>
+    <string name="blueos_widget_ctrl_text_full">Vollständig</string>
+    <string name="blueos_widget_ctrl_text_none">Ausgeblendet</string>
+    <string name="blueos_widget_ctrl_desk">Setzt sich allein an den Tisch</string>
+    <string name="blueos_widget_ctrl_mute">Stimme &amp; Töne in diesem Widget aus</string>
+    <string name="blueos_widget_ctrl_all_settings">Charaktereinstellungen</string>
+</resources>

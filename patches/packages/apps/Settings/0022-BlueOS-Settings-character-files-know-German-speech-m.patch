@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: BlueOS <blueos@localhost>
+Date: Tue, 29 Dec 2026 08:52:20 +0000
+Subject: [PATCH] BlueOS: Settings: character files know German speech models
+
+---
+ src/com/android/settings/blueos/BlueOSAssetsActivity.kt | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
+index 5fc6cbd..cb31fb4 100644
+--- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
++++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
+@@ -1321,6 +1321,7 @@ class BlueOSAssetsActivity : Activity() {
+                 seg == "ja" || seg == "jp" || "-ja-" in seg || "japanese" in seg -> return "ja"
+                 seg == "hi" || "-hi-" in seg || "hindi" in seg -> return "hi"
+                 seg == "es" || "-es-" in seg || "spanish" in seg -> return "es"
++                seg == "de" || "-de-" in seg || "german" in seg -> return "de"
+             }
+         }
+         return null
+@@ -1798,6 +1799,7 @@ class BlueOSAssetsActivity : Activity() {
+         private val SPEECH_LANG_LABELS = mapOf(
+             "ru" to "Русский (ru)", "en" to "English (en)", "zh" to "简体中文 (zh)",
+             "ko" to "한국어 (ko)", "ja" to "日本語 (ja)", "hi" to "हिन्दी (hi)", "es" to "Español (es)",
++            "de" to "Deutsch (de)",
+         )
+         private val BOOT_FINALE_HINTS = listOf("финал", "finale", "boot", "загруз", "gacha")
+         private val WALLPAPER_EXT = setOf("jpg", "jpeg", "png", "webp")
+-- 
+2.43.0
+

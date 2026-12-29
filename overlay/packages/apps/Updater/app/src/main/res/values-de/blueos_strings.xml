@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     German: only texts that differ from the English ones. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="blueos_hdr_security">Sicherheit</string>
+    <string name="blueos_a_checking">Mal sehen, ob es etwas Neues gibt …</string>
+    <string name="blueos_a_none">Du hast die neueste Version, Sensei!</string>
+    <string name="blueos_a_available">Sensei! Es gibt eine neue Version von BlueOS!</string>
+    <string name="blueos_a_download">Wird heruntergeladen … Mach ruhig weiter!</string>
+    <string name="blueos_a_install">Wird installiert! Du kannst das Handy weiter benutzen.</string>
+    <string name="blueos_a_ready">Fertig! Wollen wir das Handy neu starten?</string>
+    <string name="blueos_a_failed">Oh … Die Installation hat nicht geklappt. Noch mal versuchen?</string>
+    <string name="blueos_a_error">Ich bin nicht durchgekommen … Sieh bitte nach dem Internet, Sensei.</string>
+    <string name="blueos_p_checking">Suche nach Updates.</string>
+    <string name="blueos_p_none">Die neueste Version ist installiert.</string>
+    <string name="blueos_p_available">Eine neue Version ist verfügbar. Ich empfehle, sie zu installieren.</string>
+    <string name="blueos_p_download">Wird heruntergeladen. Du kannst das Handy solange benutzen.</string>
+    <string name="blueos_p_install">Wird installiert. Das dauert ein paar Minuten.</string>
+    <string name="blueos_p_ready">Installiert. Ein Neustart ist nötig.</string>
+    <string name="blueos_p_failed">Die Installation ist fehlgeschlagen. Bitte versuche es noch einmal.</string>
+    <string name="blueos_p_error">Keine Verbindung zum Server. Prüfe das Internet.</string>
+    <string name="blueos_b_checking">Einen Moment, ich suche nach Updates …</string>
+    <string name="blueos_b_none">Du bist schon auf dem neuesten Stand!</string>
+    <string name="blueos_b_available">Es gibt eine neue Version von BlueOS!</string>
+    <string name="blueos_b_download">Update wird heruntergeladen. Du kannst dein Handy weiter benutzen.</string>
+    <string name="blueos_b_install">Das Update wird vorbereitet. Du kannst dein Handy weiter benutzen.</string>
+    <string name="blueos_b_ready">Das Update ist bereit. Starte dein Handy neu, um es abzuschließen.</string>
+    <string name="blueos_b_failed">Das Update ließ sich nicht installieren. Noch einmal versuchen?</string>
+    <string name="blueos_b_error">Ich konnte nicht nach Updates suchen. Bitte prüfe deine Internetverbindung.</string>
+    <string name="blueos_bluechan_tap">Blue-chan. Tippe für eine Antwort.</string>
+    <string name="menu_view_downloads">Auf <xliff:g id="brand_name" example="BlueOS">%1$s</xliff:g> Downloads ansehen</string>
+    <string name="list_build_version">BlueOS <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
+    <string name="list_build_version_date">BlueOS <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
+    <string name="list_major_upgrade_recovery_install">Große Versionssprünge von <xliff:g id="brand_name" example="BlueOS">%1$s</xliff:g> musst du von Hand installieren. Sieh in der Anleitung für dein Gerät nach.</string>
+</resources>
