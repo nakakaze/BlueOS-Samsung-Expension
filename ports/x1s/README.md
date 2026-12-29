@@ -134,8 +134,12 @@ MONITOR=1 ~/blueos-port/ports/x1s/build.sh build
 **Don't give such a build to anyone**: your computer could control their phone. A build without `MONITOR=1` takes it all
 out again.
 
-It doesn't help before BlueOS runs: unlocking the bootloader, Download mode and the recovery are shown on the phone's own
-screen only, as far as known, and **unlocking erases the phone**. Don't start if you can't see or touch anything there.
+It doesn't help before BlueOS runs. What you need until then, and **unlocking erases the phone**:
+- **You see the screen, but touch is dead:** it can be done. Download mode and the recovery work with the buttons (Volume
+  to move, Power to choose). Stock Android, for the «OEM unlocking» switch before and after the reset, needs a USB mouse
+  on the USB-C port (adapter or hub): the pointer appears on the phone's screen. Try the mouse **before** unlocking: after
+  the reset, `adb` and scrcpy are off until the setup is done with it.
+- **The screen is black:** don't start. Those steps are shown on the phone's own screen only, as far as known.
 
 The build is signed with Android's public test keys: fine for your own phone. To share builds, sign them with your own
 keys ([BUILDING.md](../../docs/BUILDING.md), «Signing»).
