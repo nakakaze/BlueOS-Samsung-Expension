@@ -1,12 +1,13 @@
 #!/bin/bash
 # Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
 # Builds BlueOS for the Galaxy S20 Exynos (x1s) on a rented server: a fresh Ubuntu 22.04 or 24.04 with 500 GB or more of
-# disk, as root. The build goes on when the connection to the server is closed. See README.md, «On a rented server».
+# disk, as root. It can start by itself when the server is created. See README.md, «On a rented server».
+# It is installed as the command «blueos»:
 #
-#   bash cloud.sh           set the server up and start the build; after an error or a fix, run the same again
-#   bash cloud.sh status    is it running, how far is it, how long does the server exist
-#   bash cloud.sh log       watch the build (Ctrl+C only stops watching)
-#   bash cloud.sh stop      stop the build; what is done is kept
+#   blueos           set the server up and start the build; after an error or a fix, run the same again
+#   blueos status    is it running, how far is it, how long does the server exist
+#   blueos log       watch the build (Ctrl+C only stops watching)
+#   blueos stop      stop the build; what is done is kept
 #
 # The server costs money until it is DELETED at the provider, also when the build is finished or the server is off.
 # Settings: MONITOR=0 (a normal build, without the adb key in /root/adbkey.pub),
@@ -28,7 +29,8 @@ STATE=$OUT/state
 say() { printf '\n== %s\n' "$*"; }
 die() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 as_user() { runuser -l $USR -c "$1"; }
-running() { systemctl is-active --quiet $UNIT; }
+# Setting up holds the lock, the build is a service
+running() { systemctl is-active --quiet $UNIT || { [ -e $OUT/lock ] && ! flock -n $OUT/lock true; }; }
 # The log has colours and progress lines that overwrite each other
 plain() { tr '\r' '\n' | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g'; }
 ip() { hostname -I 2>/dev/null | cut -d' ' -f1; }
@@ -107,17 +109,23 @@ scp \"\$env:USERPROFILE\\.android\\adbkey.pub\" root@$(ip):/root/
 
 start() {
     [ "$(id -u)" = 0 ] || die "run this as root"
-    ! running || die "the build is running already: «bash cloud.sh status»"
-    setup
     mkdir -p $OUT
+    ! running || die "the build is running already: «blueos status»"
+    exec 9> $OUT/lock
+    flock -n 9 || die "it was started twice at the same time"
+    echo "setting the server up" > $STATE
     : > $LOG
-    echo starting > $STATE
+    # Into the log too: nobody is looking when the server starts this by itself
+    exec > >(exec 9>&-; tee -a $LOG) 2>&1
+    # without the lock in the programs it starts, or one that stays would hold it
+    setup 9>&-
+    ln -sfn $CLONE/ports/x1s/cloud.sh /usr/local/bin/blueos
     systemctl reset-failed $UNIT 2>/dev/null || true
     systemd-run -q --unit=$UNIT --setenv=MONITOR="$MONITOR" --setenv=FORCE="$FORCE" --setenv=JOBS="$JOBS" \
         -p StandardOutput=append:$LOG -p StandardError=append:$LOG bash $CLONE/ports/x1s/cloud.sh work
     say "The build is running on the server: you can close this window"
-    echo "How far it is:  bash cloud.sh status"
-    echo "Watch it:       bash cloud.sh log"
+    echo "How far it is:  blueos status"
+    echo "Watch it:       blueos log"
 }
 
 # Runs in the background, started by start()
@@ -140,10 +148,10 @@ work() {
 }
 
 case "${1:-start}" in
-    start) start ;;
+    start) start < /dev/null ;;
     status) status ;;
     log) tail -n 30 -F $LOG ;;
     stop) systemctl stop $UNIT; echo "Stopped. The server still costs money until it is deleted." ;;
     work) work ;;
-    *) sed -n '3,15p' "$0"; exit 1 ;;
+    *) sed -n '3,16p' "$0"; exit 1 ;;
 esac

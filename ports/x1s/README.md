@@ -152,18 +152,16 @@ the build is slow; 128 GB is comfortable. For example Hetzner Cloud's CPX62 (16 
    ssh-keygen -t ed25519
    type $env:USERPROFILE\.ssh\id_ed25519.pub
    ```
-2. Copy the public adb key to the server (only for `MONITOR=1`, which is the default here; see above), then log in:
+2. The server can start the build by itself. This makes the text for it, with your public adb key in it (run `adb devices`
+   once before), and puts it in the clipboard. Fill in the branch you use:
    ```
-   scp "$env:USERPROFILE\.android\adbkey.pub" root@<server's IP>:/root/
-   ssh root@<server's IP>
+   $url = "https://raw.githubusercontent.com/<owner>/<repository>/<branch>/ports/x1s/cloud.sh"
+   $k = (Get-Content "$env:USERPROFILE\.android\adbkey.pub" -Raw).Split(" ")[0].Trim()
+   "#!/bin/bash`necho '$k' > /root/adbkey.pub`ncurl -fsSL --retry 5 -o /usr/local/bin/blueos $url`nchmod +x /usr/local/bin/blueos`n/usr/local/bin/blueos" | Set-Clipboard
    ```
-3. On the server, get the script from the branch you use and start it:
-   ```
-   curl -fsSLO https://raw.githubusercontent.com/<owner>/<repository>/<branch>/ports/x1s/cloud.sh
-   bash cloud.sh
-   ```
-   The build goes on when you close the window. `bash cloud.sh status` says how far it is. After an error or a fix, run
-   `bash cloud.sh` again: it goes on from what is there.
+   Paste it in the field for cloud-init (also called «user data» or «cloud config») when you create the server.
+3. Look how far it is at any time, from your computer: `ssh root@<server's IP> blueos status`. After an error or a fix, run
+   `ssh root@<server's IP> blueos`: it goes on from what is there. If the memory ran out: `ssh root@<server's IP> JOBS=6 blueos`.
 4. At the end, `status` prints the command that copies the zip, `recovery.img` and their checksums to your computer. Compare
    the checksums (`Get-FileHash <file>`), **then delete the server**, with any volume, IP address or snapshot left over.
 
