@@ -10,7 +10,8 @@
 #
 # The server costs money until it is DELETED at the provider, also when the build is finished or the server is off.
 # Settings: MONITOR=0 (a normal build, without the adb key in /root/adbkey.pub),
-#           REPO_URL, BRANCH (the BlueOS repository and branch), FORCE=1 (go on although the server looks too small)
+#           REPO_URL, BRANCH (the BlueOS repository and branch), FORCE=1 (go on although the server looks too small),
+#           JOBS=<parallel jobs> (fewer need less memory: JOBS=6 if the build runs out of it)
 set -eo pipefail
 
 REPO_URL=${REPO_URL:-https://github.com/nakakaze/BlueOS-Samsung-Expension}
@@ -112,7 +113,7 @@ start() {
     : > $LOG
     echo starting > $STATE
     systemctl reset-failed $UNIT 2>/dev/null || true
-    systemd-run -q --unit=$UNIT --setenv=MONITOR="$MONITOR" --setenv=FORCE="$FORCE" \
+    systemd-run -q --unit=$UNIT --setenv=MONITOR="$MONITOR" --setenv=FORCE="$FORCE" --setenv=JOBS="$JOBS" \
         -p StandardOutput=append:$LOG -p StandardError=append:$LOG bash $CLONE/ports/x1s/cloud.sh work
     say "The build is running on the server: you can close this window"
     echo "How far it is:  bash cloud.sh status"
@@ -121,7 +122,7 @@ start() {
 
 # Runs in the background, started by start()
 work() {
-    local env="SYNC_JOBS=8 FORCE=$FORCE MONITOR=$MONITOR ADB_KEY=$UHOME/adbkey.pub" b=$CLONE/ports/x1s/build.sh
+    local env="SYNC_JOBS=8 JOBS=$JOBS FORCE=$FORCE MONITOR=$MONITOR ADB_KEY=$UHOME/adbkey.pub" b=$CLONE/ports/x1s/build.sh
     local o=$UHOME/android/blueos/out/target/product/x1s zip
     if [ ! -f $OUT/synced ]; then
         echo "downloading the sources" > $STATE
@@ -144,5 +145,5 @@ case "${1:-start}" in
     log) tail -n 30 -F $LOG ;;
     stop) systemctl stop $UNIT; echo "Stopped. The server still costs money until it is deleted." ;;
     work) work ;;
-    *) sed -n '3,14p' "$0"; exit 1 ;;
+    *) sed -n '3,15p' "$0"; exit 1 ;;
 esac

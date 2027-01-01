@@ -143,8 +143,8 @@ It doesn't help before BlueOS runs. What you need until then, and **unlocking er
 
 ### On a rented server
 If your own computer is too small, `cloud.sh` does all of the above on a server rented by the hour. It needs Ubuntu 24.04,
-an x86 processor, 500 GB of disk or more, and 64 GB of RAM or more; for example Hetzner Cloud's CCX53 (32 vCPU, 128 GB,
-600 GB). **The server costs money until you delete it**, also when it is switched off.
+an x86 processor and 500 GB of disk or more. With 32 GB of RAM it works like a computer with 32 GB: the script adds swap and
+the build is slow; 128 GB is comfortable. For example Hetzner Cloud's CPX62 (16 shared vCPU, 32 GB) or CCX53 (32 vCPU, 128 GB). **The server costs money until you delete it**, also when it is switched off.
 
 1. In PowerShell, make an SSH key (Enter at every question), show its public part, and paste that at the provider when you
    create the server:
