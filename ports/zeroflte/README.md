@@ -46,6 +46,17 @@ It downloads LineageOS 20 to `~/android/blueos-s6`, adds the S6 sources (`zerofl
 Exynos7420 project, copies BlueOS Lite to `vendor/blueos-lite` and builds. If it stops, read the last lines and run it
 again: it goes on from what is there. `LITE=0` builds plain LineageOS, a good test if BlueOS Lite is suspected of a fault.
 
+On a rented server that builds [the Galaxy S20](../x1s/README.md) («On a rented server» there), `cloud.sh` queues this build
+behind it. As root on the server:
+```
+curl -fsSL --retry 5 -o /usr/local/bin/blueos-s6 https://raw.githubusercontent.com/<owner>/<repository>/<branch>/ports/zeroflte/cloud.sh
+chmod +x /usr/local/bin/blueos-s6
+blueos-s6
+blueos-s6 status
+```
+When the S20 build is finished and its zip is safe in `/root/blueos`, the S20's compiled files are deleted to make room. The
+S6 zip ends up in `/root/blueos-s6`. Delete the server only when you have copied both.
+
 The result: `~/android/blueos-s6/out/target/product/zeroflte/lineage-20.0-<date>-UNOFFICIAL-BlueOS-Lite-0.1-zeroflte.zip`.
 It is signed with Android's public test keys: fine for your own phone.
 
