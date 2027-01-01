@@ -19,6 +19,7 @@ REPO=$(cd "$HERE/../.." && pwd)
 TOP=${TOP:-$HOME/android/blueos-s6}
 STEP=${1:-all}
 LITE_VERSION=0.1
+PROPS=device/samsung/universal7420-common/vendor.prop # in $TOP
 export PATH="$HOME/bin:$PATH"
 
 say() { printf '\n== %s\n' "$*"; }
@@ -128,6 +129,7 @@ sync() {
 
     # repo doesn't update a project with changes in it
     if [ -d system/security ] && [ -f vendor/exynos7420-patches/apply.sh ]; then patches revert || true; fi
+    [ ! -f $PROPS ] || git -C "$(dirname $PROPS)" checkout -q -- "$(basename $PROPS)"
 
     say "Downloading the sources (hours the first time)"
     echo "Errors like «RPC failed» or «early EOF» are dropped connections: they are tried again by themselves."
@@ -150,6 +152,10 @@ build() {
 
     say "Patches for the Galaxy S6"
     patches apply || die "a patch didn't apply. Run «build.sh sync» again"
+    # The device sources lower the CPU's voltages to what their author's own phone can take, once the phone has started.
+    # Every chip is different: too low for this one means crashes and restarts
+    sed -i 's/^persist\.vendor\.undervolt=1$/persist.vendor.undervolt=0/' $PROPS
+    grep -qx 'persist.vendor.undervolt=0' $PROPS || die "couldn't switch the undervolting off in $PROPS"
     lite
 
     local jobs=$JOBS

@@ -83,6 +83,15 @@ accounts** (or the phone stays locked to them), and bring the stock Android 7 up
    ```
 7. Reboot. The first start can take several minutes.
 
+**It crashes or restarts right after starting?** Builds from before 2027-01-02 lower the CPU's voltages to values found on
+the phone of the device sources' author, as soon as Android has started; another chip may need more. To switch that off
+without a new build, start TWRP and run on the computer:
+```
+adb shell "mount /system; mount -o remount,rw /system; mount -o remount,rw /system_root; cd /system/system/vendor || cd /system_root/system/vendor || cd /system/vendor; sed s/^persist.vendor.undervolt=1/persist.vendor.undervolt=0/ build.prop > /tmp/p && cat /tmp/p > build.prop; sync; pwd; grep undervolt build.prop"
+```
+The last line must be `persist.vendor.undervolt=0`; messages about folders and mounts that don't exist don't matter. If it still
+crashes, go to TWRP right after the crash and get the log: `adb shell cp /proc/last_kmsg /tmp/`, `adb pull /tmp/last_kmsg`.
+
 Blue-chan: long press on the home screen → Wallpaper & style → live wallpapers.
 
 ## What was checked (2026-12-28)
