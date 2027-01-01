@@ -104,4 +104,7 @@ Blue-chan: long press on the home screen → Wallpaper & style → live wallpape
 - Built to the end on 2026-12-29 (WSL2, 32 GB of RAM, commit `0edfb70`): a zip of 762 MB that passes the zip test, with the
   wallpaper app, the boot animation, the lock sounds and the wallpaper in it.
 
-**Not checked:** booting, and everything on a real phone.
+- Started on a real SM-G920F on 2027-01-02. With the lowered CPU voltages it crashed right after the boot animation; after
+  they were switched off («Install» above) it stayed on.
+
+**Not checked:** how stable it is over days, and calls, SMS, mobile data, camera and the rest of the phone's hardware.
