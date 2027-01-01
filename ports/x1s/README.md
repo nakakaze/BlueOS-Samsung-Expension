@@ -141,6 +141,32 @@ It doesn't help before BlueOS runs. What you need until then, and **unlocking er
   the reset, `adb` and scrcpy are off until the setup is done with it.
 - **The screen is black:** don't start. Those steps are shown on the phone's own screen only, as far as known.
 
+### On a rented server
+If your own computer is too small, `cloud.sh` does all of the above on a server rented by the hour. It needs Ubuntu 24.04,
+an x86 processor, 500 GB of disk or more, and 64 GB of RAM or more; for example Hetzner Cloud's CCX53 (32 vCPU, 128 GB,
+600 GB). **The server costs money until you delete it**, also when it is switched off.
+
+1. In PowerShell, make an SSH key (Enter at every question), show its public part, and paste that at the provider when you
+   create the server:
+   ```
+   ssh-keygen -t ed25519
+   type $env:USERPROFILE\.ssh\id_ed25519.pub
+   ```
+2. Copy the public adb key to the server (only for `MONITOR=1`, which is the default here; see above), then log in:
+   ```
+   scp "$env:USERPROFILE\.android\adbkey.pub" root@<server's IP>:/root/
+   ssh root@<server's IP>
+   ```
+3. On the server, get the script from the branch you use and start it:
+   ```
+   curl -fsSLO https://raw.githubusercontent.com/<owner>/<repository>/<branch>/ports/x1s/cloud.sh
+   bash cloud.sh
+   ```
+   The build goes on when you close the window. `bash cloud.sh status` says how far it is. After an error or a fix, run
+   `bash cloud.sh` again: it goes on from what is there.
+4. At the end, `status` prints the command that copies the zip, `recovery.img` and their checksums to your computer. Compare
+   the checksums (`Get-FileHash <file>`), **then delete the server**, with any volume, IP address or snapshot left over.
+
 The build is signed with Android's public test keys: fine for your own phone. To share builds, sign them with your own
 keys ([BUILDING.md](../../docs/BUILDING.md), «Signing»).
 
@@ -180,6 +206,8 @@ Besides the list in [PORTING.md](../../docs/PORTING.md):
 - **eSIM:** the LineageOS wiki lists it as a known limitation of this phone.
 
 ## What was checked (2026-12-25, `MONITOR=1` on 2026-12-29)
+- `cloud.sh`: its steps with stand-ins for the system's programs and the build (start, error, going on, result), and that
+  Ubuntu 24.04 has all the packages. Not run on a real rented server.
 - `MONITOR=1`: the settings and the key were followed through the Android 17 sources, and the script's part was run with a
   made-up key. Not built, not tried on a phone or with a monitor.
 - All BlueOS 1.1.1 patches apply on the revisions in `blueos-pinned.xml` (177 of 177), and the five added after them.
