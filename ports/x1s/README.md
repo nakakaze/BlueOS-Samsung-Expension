@@ -205,9 +205,10 @@ Besides the list in [PORTING.md](../../docs/PORTING.md):
 
 ## What was checked (2026-12-25, `MONITOR=1` on 2026-12-29)
 - `cloud.sh`: its steps with stand-ins for the system's programs and the build (start, error, going on, result), and that
-  Ubuntu 24.04 has all the packages. Not run on a real rented server.
+  Ubuntu 24.04 has all the packages. Then run for real on 2027-01-01, on a server with 32 CPU threads and 128 GB of RAM:
+  2 h 40 min from the empty server to the zip (1.6 GB).
 - `MONITOR=1`: the settings and the key were followed through the Android 17 sources, and the script's part was run with a
-  made-up key. Not built, not tried on a phone or with a monitor.
+  made-up key. Then built on that server. Not tried with a monitor.
 - All BlueOS 1.1.1 patches apply on the revisions in `blueos-pinned.xml` (177 of 177), and the five added after them.
 - `apply-x1s-fixes.sh` on `device/samsung/x1s` `0444995`, twice in a row.
 - Every repository in `x1s.xml` has the branch it asks for.
@@ -219,7 +220,10 @@ Besides the list in [PORTING.md](../../docs/PORTING.md):
 - A first real build (2026-12-26, WSL2) compiled 198,408 of 232,604 steps, then stopped at the `lineage-sdk` mismatch
   that is now pinned.
 
-**Not checked:** a build to the end, booting, and everything on a real phone.
+- Installed and started on a real SM-G980F on 2027-01-02 (hardware revision 22, stock firmware `G980FXXSNHYB1`). TWRP from
+  before had left the phone in Download mode with «SVB Fail»; flashing the `recovery.img` of this build fixed that.
+
+**Not checked:** the list in «Check on the phone», and how stable it is over days.
 
 Revisions looked at: `x1s` `0444995`, `universal9830-common` `4d69724`, kernel `1a781d0`, blobs `x1s` `6f3d85c`,
 `universal9830-common` blobs `b4d66df`.
