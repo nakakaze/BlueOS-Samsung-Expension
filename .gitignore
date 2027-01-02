@@ -5,3 +5,6 @@ media/bootanimation/preview.mp4
 *.apk
 *.aab
 lines.json
+
+# ports/app/build.sh
+/out-app/

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Based on BlueOS by m89wppy: https://github.com/m89wppy/BlueOS -->
+<resources>
+    <string name="credit">Basiert auf BlueOS von m89wppy, github.com/m89wppy/BlueOS\n\nDie App bringt nur Blue-chan mit. Andere Figuren sind deine eigenen Dateien: Sie werden nur in die App auf deinem Handy kopiert und sonst nirgendwohin.</string>
+    <string name="wallpaper_description">Sie atmet, blinzelt und schaut deinem Finger nach. Streichle ihr über den Kopf!</string>
+    <string name="search">Suchen</string>
+    <string name="folder_none">Für mehr Figuren wähle den Ordner mit deinen Figuren-Dateien.</string>
+    <string name="folder_reading">Ordner wird gelesen …</string>
+    <string name="folder_empty">In diesem Ordner sind keine Figuren. Wähle den Ordner, in dem alle anderen liegen, oder den mit den Lobbys.</string>
+    <string name="folder_gone">Der Ordner lässt sich nicht lesen. Bitte wähle ihn neu.</string>
+    <plurals name="folder_found">
+        <item quantity="one">%d Figur in deinem Ordner. Tippe sie an, um sie zu holen und auszuprobieren.</item>
+        <item quantity="other">%d Figuren in deinem Ordner. Tippe eine an, um sie zu holen und auszuprobieren.</item>
+    </plurals>
+    <string name="pick_folder">Ordner wählen</string>
+    <string name="set_wallpaper">Hintergrund</string>
+    <string name="voice">Stimme</string>
+    <string name="voice_hint">Sie sagt etwas, wenn du sie antippst. Als Hintergrund nur, wenn das Handy nicht stumm ist.</string>
+    <string name="smooth">Extra flüssig</string>
+    <string name="smooth_hint">Immer 60 Bilder pro Sekunde. Braucht mehr Akku.</string>
+    <string name="figures">FIGUREN</string>
+    <string name="lobbies_here">LOBBYS IN DER APP</string>
+    <string name="lobbies_folder">LOBBYS IN DEINEM ORDNER</string>
+    <string name="state_active">Ausgewählt</string>
+    <string name="state_here">In der App</string>
+    <string name="state_folder">Antippen zum Holen</string>
+    <string name="copying">Wird geholt …</string>
+    <string name="copying_files">Wird geholt … %1$d von %2$d</string>
+    <string name="copy_failed">Das hat nicht geklappt: %1$s</string>
+    <string name="cant_read">Ihre Dateien lassen sich nicht lesen.</string>
+    <string name="delete_question">Aus der App löschen? Dein Ordner bleibt, wie er ist.</string>
+    <string name="delete">Löschen</string>
+    <string name="loading">Lädt …</string>
+    <string name="adjust">Anpassen</string>
+    <string name="position">Position</string>
+    <string name="zoom">Zoom</string>
+    <string name="use">Als Hintergrund</string>
+    <string name="done">Fertig, sie ist jetzt auf deinem Bildschirm.</string>
+    <string name="no_live_wallpapers">Dieses Handy kann keine Live-Hintergründe.</string>
+</resources>
