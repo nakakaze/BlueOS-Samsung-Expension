@@ -8,7 +8,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # and the chibis' own sounds, synthesized by tools/make-chibi-sfx.py
 OWN_SOUNDS="media/audio/ui/BlueOS_Lock_Start.ogg media/audio/ui/BlueOS_Unlock_Start.ogg media/audio/ui/BlueOS_Lock_Fire.ogg media/audio/ui/BlueOS_Unlock_Fire.ogg media/chibi/sfx/BlueOS_Chibi_Pick.ogg media/chibi/sfx/BlueOS_Chibi_Hop.ogg media/chibi/sfx/BlueOS_Chibi_Land.ogg"
 bad=0
-game=$(find . -path ./.git -prune -o -type f \( -name '*.skel' -o -name '*.atlas' -o -name '*.wav' -o -name '*.ogg' \) -print \
+game=$(find . -path ./.git -prune -o -type f \( -name '*.skel' -o -name '*.atlas' -o -name '*.wav' -o -name '*.ogg' \
+    -o -iname '*.glb' -o -name 'lines.json' -o -iname '*.apk' -o -iname '*.aab' \) -print \
     | sed 's|^\./||' | while read -r f; do case "$f" in libs/arona/assets/bluechan/*|media/bluechan/voice/*/*.ogg) ;; *) case " $OWN_SOUNDS " in *" $f "*) ;; *) echo "$f" ;; esac ;; esac; done)
 if [ -n "$game" ]; then
     echo "CHECK: a game file is in the tree:"; echo "$game"; bad=1

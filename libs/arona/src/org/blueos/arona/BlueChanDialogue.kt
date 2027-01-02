@@ -19,7 +19,7 @@ internal object BlueChanDialogue {
     private const val TAG = "BlueOSBlueChan"
     private const val VOICE = "bluechan/voice"
     private const val MAX_MANIFEST_BYTES = 192_000L
-    private val languages = setOf("ru", "en", "es", "zh", "ja", "ko", "hi")
+    private val languages = setOf("ru", "en", "es", "zh", "ja", "ko", "hi", "de")
     private val badges = mapOf(
         "tap_01" to Pair("14", "!"), "tap_02" to Pair("01", "?"),
         "tap_03" to Pair("02", "~"), "tap_04" to Pair("05", "z"),
@@ -34,7 +34,7 @@ internal object BlueChanDialogue {
         AronaReplies.Kind.TAP to "tap", AronaReplies.Kind.PAT to "pat",
         AronaReplies.Kind.SHAKE to "shake", AronaReplies.Kind.FALL to "fall",
     )
-    private data class Entry(val key: String, val text: String, val hasOgg: Boolean)
+    private data class Entry(val key: String, val text: String, val hasOgg: Boolean, val voice: String)
     private class Catalog(
         val dir: File, val stamp: Long, val bytes: Long, val locales: Map<String, List<Entry>>,
     ) {
@@ -68,7 +68,7 @@ internal object BlueChanDialogue {
 
     private var cache: Catalog? = null
 
-    /** Locale choice is atomic with line selection. Unknown locales use EN for *both* text and audio. */
+    /** Locale choice is atomic with line selection. Unknown locales use EN for *both* text and audio; DE has its own text. */
     fun language(tag: String): String =
         tag.trim().substringBefore('-').substringBefore('_').lowercase(Locale.ROOT)
             .takeIf { it in languages } ?: "en"
@@ -85,7 +85,7 @@ internal object BlueChanDialogue {
             val document = JSONObject(file.readText(Charsets.UTF_8))
             val lines = document.getJSONArray("lines")
             val local = linkedMapOf<String, LinkedHashMap<String, Entry>>()
-            for (i in 0 until lines.length().coerceAtMost(105)) {
+            for (i in 0 until lines.length().coerceAtMost(120)) {
                 val row = lines.optJSONObject(i) ?: continue
                 val lang = row.optString("locale")
                 val key = row.optString("key")
@@ -93,9 +93,11 @@ internal object BlueChanDialogue {
                 if (lang !in languages || key !in badges || text.isBlank() || text.length > 240) continue
                 // The path is never used verbatim. It must match the validated locale/key pair.
                 val base = "$lang/$key"
-                val ogg = row.optString("audio") == "$base.ogg"
+                // German has texts only: its lines are the English ones, said by the English voice.
+                val voice = if (lang == "de") "en/$key" else base
+                val ogg = row.optString("audio") == "$voice.ogg"
                 local.getOrPut(lang) { linkedMapOf() }
-                    .putIfAbsent(key, Entry(key, text, ogg))
+                    .putIfAbsent(key, Entry(key, text, ogg, voice))
             }
             local.mapValues { it.value.values.toList() }
         }.onFailure { Log.w(TAG, "Cannot read the character dialogue catalog", it) }
@@ -120,7 +122,6 @@ internal object BlueChanDialogue {
             data.rotations.getOrPut("$lang/$prefix") { Rotation() }.next(entries, prefix, waking)
         } ?: return none
         val (face, badge) = badges.getValue(variant.key)
-        val stem = "$lang/${variant.key}"
         val emoji = when (badge) {
             "<3" -> "\u2665"
             "~" -> "\u266a"
@@ -129,7 +130,7 @@ internal object BlueChanDialogue {
         return AronaReplies.Line(
             voice = null, sfx = null, emo = emoji, ru = "", en = "", ja = "",
             fixedText = variant.text, faceClip = face,
-            speechOgg = File(data.dir, "$stem.ogg").takeIf { variant.hasOgg },
+            speechOgg = File(data.dir, "${variant.voice}.ogg").takeIf { variant.hasOgg },
         )
     }
 
@@ -138,7 +139,7 @@ internal object BlueChanDialogue {
         val preferred = language(tag)
         val lang = if (preferred in data.locales) preferred else "en"
         return data.locales[lang].orEmpty().filter { it.hasOgg }
-            .map { File(data.dir, "$lang/${it.key}.ogg") }.filter(File::isFile)
+            .map { File(data.dir, "${it.voice}.ogg") }.filter(File::isFile)
     }
 
     /** The Updater's non-spoken status moods use the same existing native Spine expressions. */

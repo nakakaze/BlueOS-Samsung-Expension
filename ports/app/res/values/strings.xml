@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Based on BlueOS by m89wppy: https://github.com/m89wppy/BlueOS -->
+<resources>
+    <string name="app_name" translatable="false">BlueOS</string>
+    <string name="credit">Based on BlueOS by m89wppy, github.com/m89wppy/BlueOS\n\nThis app brings Blue-chan only. Other characters are your own files: they are copied into the app on your phone and go nowhere else.</string>
+    <string name="credit_short" translatable="false">Based on BlueOS by m89wppy, github.com/m89wppy/BlueOS</string>
+    <string name="wallpaper_description">She breathes, blinks and looks at your finger. Pat her on the head!</string>
+    <string name="search">Search</string>
+    <string name="folder_none">To see more characters, pick the folder with your character files.</string>
+    <string name="folder_reading">Reading the folder…</string>
+    <string name="folder_empty">No characters found in this folder. Pick the folder that holds all the others, or the one with the lobbies.</string>
+    <string name="folder_gone">The folder can\'t be read. Please pick it again.</string>
+    <plurals name="folder_found">
+        <item quantity="one">%d character in your folder. Tap her to copy and try her.</item>
+        <item quantity="other">%d characters in your folder. Tap one to copy and try her.</item>
+    </plurals>
+    <string name="pick_folder">Pick folder</string>
+    <string name="set_wallpaper">Wallpaper</string>
+    <string name="voice">Voice</string>
+    <string name="voice_hint">She says something when you tap her. As wallpaper only while the phone isn\'t on silent.</string>
+    <string name="smooth">Extra smooth</string>
+    <string name="smooth_hint">Always 60 pictures a second. Uses more battery.</string>
+    <string name="figures">CHARACTERS</string>
+    <string name="lobbies_here">LOBBIES IN THE APP</string>
+    <string name="lobbies_folder">LOBBIES IN YOUR FOLDER</string>
+    <string name="state_active">Chosen</string>
+    <string name="state_here">In the app</string>
+    <string name="state_folder">Tap to copy</string>
+    <string name="copying">Copying…</string>
+    <string name="copying_files">Copying… %1$d of %2$d</string>
+    <string name="copy_failed">That didn\'t work: %1$s</string>
+    <string name="cant_read">Her files can\'t be read.</string>
+    <string name="delete_question">Delete her from the app? Your folder stays as it is.</string>
+    <string name="delete">Delete</string>
+    <string name="loading">Loading…</string>
+    <string name="adjust">Adjust</string>
+    <string name="position">Position</string>
+    <string name="zoom">Zoom</string>
+    <string name="use">Use as wallpaper</string>
+    <string name="done">Done, she is on your screen now.</string>
+    <string name="no_live_wallpapers">This phone has no live wallpapers.</string>
+</resources>

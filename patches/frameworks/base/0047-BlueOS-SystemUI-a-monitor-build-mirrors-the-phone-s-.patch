@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: BlueOS <blueos@localhost>
+Date: Tue, 29 Dec 2026 08:52:20 +0000
+Subject: [PATCH] BlueOS: SystemUI: a monitor build mirrors the phone's screen
+
+---
+ .../src/com/android/systemui/blueos/BlueOSDefaults.kt        | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
+index 8e6e7249..be761c4c 100644
+--- a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
++++ b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
+@@ -49,6 +49,11 @@ object BlueOSDefaults {
+                     )
+                 }
+                 Settings.Secure.putInt(cr, Settings.Secure.DOZE_ALWAYS_ON, 1)
++                // A build for a phone used on a monitor (ports/x1s, MONITOR=1): show the phone's screen there
++                // instead of an empty desktop. Settings -> Connected devices changes it.
++                if (android.os.SystemProperties.getBoolean("ro.blueos.monitor", false)) {
++                    Settings.Secure.putInt(cr, Settings.Secure.MIRROR_BUILT_IN_DISPLAY, 1)
++                }
+                 // 0.8: every BlueOS switch as the user set them up (BlueOSSettings' table) — written out, because
+                 // Clock, Calendar and the icon loader read some keys with defaults of their own (transparency 15…)
+                 for ((key, value) in org.blueos.arona.BlueOSSettings.defaults()) {
+-- 
+2.43.0
+

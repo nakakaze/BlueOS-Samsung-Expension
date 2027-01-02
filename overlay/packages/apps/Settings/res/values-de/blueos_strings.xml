@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     German: only texts that differ from the English ones. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="blueos_boot_animation_title">Startanimation</string>
+    <string-array name="blueos_boot_animation_entries">
+        <item>Wie das Systemdesign</item>
+        <item>BlueOS, hell</item>
+        <item>BlueOS, dunkel</item>
+        <item>Klassisch, hell</item>
+        <item>Klassisch, dunkel</item>
+    </string-array>
+    <string name="blueos_font_title">Schriftart</string>
+    <string name="blueos_font_reboot_title">Neu starten, um die Schriftart zu ändern</string>
+    <string name="blueos_font_reboot_message">Die neue Schriftart gilt nach einem Neustart überall im System.</string>
+    <string name="blueos_font_reboot_now">Jetzt neu starten</string>
+    <string name="blueos_font_reboot_later">Später</string>
+    <string name="blueos_easter_egg_title">Sensei, du hast mich gefunden!</string>
+    <string name="blueos_easter_egg_hint">Tippe auf den Bildschirm</string>
+    <string name="blueos_lock_sound_title">Ton der Bildschirmsperre</string>
+    <string-array name="blueos_lock_sound_entries">
+        <item>Ausblenden</item>
+        <item>Tür</item>
+        <item>Schnipsen</item>
+        <item>Feuer</item>
+        <item>Start</item>
+        <item>Android</item>
+    </string-array>
+    <string name="blueos_touch_sound_title">Berührungston</string>
+    <string-array name="blueos_touch_sound_entries">
+        <item>BlueOS</item>
+        <item>Schach</item>
+        <item>Android</item>
+    </string-array>
+    <string name="blueos_assets_title">Charakterdateien</string>
+    <string name="blueos_assets_intro_title">Woher die Dateien kommen</string>
+    <string name="blueos_assets_intro">In diesem System sind keine Dateien aus Blue Archive enthalten. Fertige Pakete (Arona, Plana, Stimmen, Töne, 3D-Chibis, Memorial-Lobbys, Hintergründe und Start-Finales arona.zip / plana.zip) gibt es in unserem Telegram-Kanal https://t.me/BlueOSfirmware.\n\nWähle den heruntergeladenen Ordner oder das .zip-Archiv – BlueOS findet, prüft und installiert alles automatisch direkt auf deinem Handy.</string>
+    <string name="blueos_assets_tg_btn">@BlueOSfirmware öffnen</string>
+    <string name="blueos_assets_h_add">Dateien hinzufügen</string>
+    <string name="blueos_assets_h_manage">Verwalten</string>
+    <string name="blueos_assets_folder">Ordner wählen</string>
+    <string name="blueos_assets_folder_d">Entpackter Ordner – erkennt Charaktere, Chibis, Lobbys, Hintergründe &amp; Start-Finales</string>
+    <string name="blueos_assets_zip">.zip-Archiv wählen</string>
+    <string name="blueos_assets_zip_d">Komplettes Paket oder ein einzelnes Start-Finale (arona.zip / plana.zip)</string>
+    <string name="blueos_assets_again_d">Den zuletzt gewählten Ordner oder das Archiv noch einmal öffnen</string>
+    <string name="blueos_assets_status_empty">Noch keine Charakterdateien hinzugefügt</string>
+    <string name="blueos_assets_status_installed">Auf dem Handy installiert</string>
+    <string name="blueos_assets_apply">Handy neu starten</string>
+    <string name="blueos_assets_delete">Hinzugefügte Dateien entfernen</string>
+    <string name="blueos_assets_del_pick_d">Einzelne Charaktere, Chibis, Lobbys, Hintergründe oder Start-Finales entfernen</string>
+    <string name="blueos_assets_del_all_d">Alle importierten BlueOS-Charakterdateien löschen</string>
+    <string name="blueos_assets_added_now">Jetzt hinzugefügte Dateien: <xliff:g id="count" example="72">%d</xliff:g></string>
+    <string name="blueos_assets_searching">Dateien werden gesucht …</string>
+    <string name="blueos_assets_copying">Wird kopiert und geprüft …</string>
+    <string name="blueos_assets_desk">Der Tisch wird aus der Büroszene ausgeschnitten …</string>
+    <string name="blueos_assets_error">Hat nicht geklappt: <xliff:g id="error" example="no space">%s</xliff:g></string>
+    <string name="blueos_assets_none">Keine der benötigten Dateien gefunden. Zum Beispiel arona_spr.skel, arona_spr.atlas und arona_spr.png (Arona) oder NP0035_spr.* (Plana). Die ganze Liste steht in ASSETS-files.txt in den BlueOS-Quellen auf GitHub.</string>
+    <string name="blueos_assets_desk_cut">aus der Büroszene ausgeschnitten</string>
+    <string name="blueos_assets_of"><xliff:g id="found" example="40">%1$d</xliff:g> von <xliff:g id="all" example="47">%2$d</xliff:g></string>
+    <string name="blueos_assets_odd">Dateien, die von den geprüften abweichen: <xliff:g id="count" example="3">%d</xliff:g>. Wahrscheinlich aus einer anderen Spielversion – sie funktionieren vielleicht nicht richtig.</string>
+    <string name="blueos_assets_done">Starte das Handy neu: Dann ist der Charakter auf dem Sperrbildschirm, das Charakter-Widget in der Widget-Liste und ihre Einstellungen unter Hintergrund &amp; Stil &gt; Charakter. Klingel-, Benachrichtigungs- und Weckertöne aus dem Spiel stehen schon in den Tonlisten, die Sperrtöne unter Einstellungen &gt; Ton.</string>
+    <string name="blueos_assets_deleted">Hinzugefügte Dateien entfernt – starte das Handy neu. Töne in den Ordnern Ringtones, Notifications und Alarms (BlueOS) bleiben – entferne sie in der Dateien-App.</string>
+    <string name="blueos_assets_g_arona_voice">Aronas Stimme</string>
+    <string name="blueos_assets_g_sfx">Emotionstöne</string>
+    <string name="blueos_assets_g_desk">Tisch</string>
+    <string name="blueos_assets_chibi_voice">Chibi-Stimmen: <xliff:g id="count" example="3">%d</xliff:g></string>
+    <string name="blueos_assets_lobby">Lobbys: <xliff:g id="count" example="2">%d</xliff:g></string>
+    <string name="blueos_assets_lobby_voice">Lobby-Stimmen: <xliff:g id="count" example="2">%d</xliff:g></string>
+    <string name="blueos_assets_chibi_skipped">Übersprungene .glb-Dateien: <xliff:g id="count" example="2">%d</xliff:g>. Sie haben keine Café-Animationen (Cafe_Idle, Cafe_Walk) oder sind keine 3D-Modelle mit Knochen.</string>
+    <string name="blueos_assets_g_plana_voice">Planas Stimme</string>
+    <string name="blueos_assets_g_ui">Sperr- und Berührungstöne</string>
+    <string name="blueos_assets_g_ringtones">Klingeltöne</string>
+    <string name="blueos_assets_g_notifications">Benachrichtigungen</string>
+    <string name="blueos_assets_g_alarms">Wecker</string>
+    <string name="blueos_assets_pick_title">Was hinzufügen?</string>
+    <string name="blueos_assets_pick_add">Hinzufügen</string>
+    <string name="blueos_assets_pick_add_count">Hinzufügen (<xliff:g id="count" example="5">%d</xliff:g>)</string>
+    <string name="blueos_assets_pick_add_all">Alle hinzufügen</string>
+    <string name="blueos_assets_pick_all">Alle auswählen</string>
+    <string name="blueos_assets_pick_none">Auswahl aufheben</string>
+    <string name="blueos_assets_pick_summary">Ausgewählt: <xliff:g id="picked" example="4">%1$d</xliff:g> von <xliff:g id="total" example="12">%2$d</xliff:g></string>
+    <string name="blueos_assets_have">schon vorhanden</string>
+    <string name="blueos_assets_p_arona">Arona: Modell, Stimme, Emotionstöne, Tisch</string>
+    <string name="blueos_assets_p_plana">Plana: Modell und Stimme</string>
+    <string name="blueos_assets_p_ui">BlueOS-Töne: Sperre und Berührung</string>
+    <string name="blueos_assets_p_melodies">Klingeltöne, Benachrichtigungen, Wecker</string>
+    <string name="blueos_assets_k_boot_finale">Start-Finale</string>
+    <string name="blueos_assets_boot_finale">Start-Finale: <xliff:g id="names" example="Arona, Plana">%s</xliff:g></string>
+    <string name="blueos_assets_boot_finale_bad">Start-Finale übersprungen: desc.txt und Bilder nicht gefunden</string>
+    <string name="blueos_assets_k_chibi_voice">Chibi-Stimme</string>
+    <string name="blueos_assets_k_lobby_voice">Lobby-Stimme</string>
+    <string name="blueos_assets_k_lobby_music">Lobby-Musik</string>
+    <string name="blueos_assets_k_wallpapers">BlueOS-Hintergründe</string>
+    <string name="blueos_assets_wallpapers">Hintergründe: <xliff:g id="count" example="22">%d</xliff:g> (Hintergrund &amp; Stil → BlueOS)</string>
+    <string name="blueos_assets_del_title">Charakterdateien entfernen</string>
+    <string name="blueos_assets_del_msg">Alles entfernen, was du hinzugefügt hast (<xliff:g id="count" example="72">%d</xliff:g> Dateien), oder genau auswählen? Jeder Eintrag wird zusammen mit seiner Stimme entfernt.</string>
+    <string name="blueos_assets_del_all">Alles entfernen</string>
+    <string name="blueos_assets_del_pick">Auswählen</string>
+    <string name="blueos_assets_del_pick_title">Was entfernen?</string>
+    <string name="blueos_assets_del_do">Entfernen</string>
+    <string name="blueos_assets_deleted_some">Entfernt: <xliff:g id="count" example="3">%d</xliff:g>. Starte das Handy neu.</string>
+    <string name="blueos_assets_again">Mehr aus „<xliff:g id="name" example="BlueOS files.zip">%s</xliff:g>“ hinzufügen</string>
+    <string name="blueos_assets_again_gone">Dieser Ordner oder dieses Archiv ist nicht mehr lesbar (verschoben oder gelöscht). Wähle es noch einmal aus.</string>
+    <string name="blueos_thanks_title">Danke</string>
+    <string name="blueos_thanks_summary">Menschen, die BlueOS unterstützt und geholfen haben</string>
+    <string name="blueos_thanks_intro">BlueOS wird von einer einzigen Person in der Freizeit gemacht. Diese Menschen haben es unterstützt oder besser gemacht – danke!</string>
+    <string name="blueos_thanks_donors">Haben das Projekt unterstützt</string>
+    <string name="blueos_thanks_helpers">Haben geholfen</string>
+    <string name="blueos_thanks_support">BlueOS unterstützen</string>
+    <string name="blueos_thanks_support_row">Das Projekt unterstützen</string>
+    <string name="blueos_thanks_empty">Die Liste ist noch leer.</string>
+    <string name="blueos_thanks_updated">Die Liste kommt aus dem Internet, neue Namen erscheinen also ohne Update des Handys.</string>
+    <string name="blueos_thanks_offline">Die Liste ließ sich nicht aktualisieren, gezeigt wird die vom %1$s.</string>
+    <string name="blueos_thanks_failed">Die Liste ließ sich nicht laden. Prüfe die Internetverbindung und öffne diese Seite noch einmal.</string>
+    <string name="blueos_page_back">Zurück</string>
+    <string name="blueos_backup_title">BlueOS-Einstellungen in einer Datei</string>
+    <string name="blueos_backup_summary">Alles, was in BlueOS eingestellt ist, sichern oder übertragen</string>
+    <string name="blueos_backup_intro">Speichere alle BlueOS-Einstellungen in einer Datei: Farben, Uhr, Charakter, Widgets, Wetter, Lobby, Chibis und Wackeleffekt. Daraus kannst du sie nach einem Zurücksetzen wiederherstellen oder auf ein anderes Handy bringen. Der Hintergrund und die Charakterdateien sind nicht dabei.</string>
+    <string name="blueos_backup_save">In Datei speichern</string>
+    <string name="blueos_backup_save_d">Du wählst, wohin die Datei kommt</string>
+    <string name="blueos_backup_load">Aus Datei laden</string>
+    <string name="blueos_backup_load_d">Deine jetzigen BlueOS-Einstellungen werden durch die aus der Datei ersetzt</string>
+    <string name="blueos_backup_file">BlueOS-Einstellungen-<xliff:g id="date">%1$s</xliff:g></string>
+    <string name="blueos_backup_saved">Fertig. Gespeicherte Einstellungen: <xliff:g id="count">%1$d</xliff:g>.</string>
+    <string name="blueos_backup_loaded">Fertig. Geladene Einstellungen: <xliff:g id="count">%1$d</xliff:g>.</string>
+    <string name="blueos_backup_error">Etwas ist schiefgegangen: <xliff:g id="error">%1$s</xliff:g></string>
+    <string name="blueos_backup_not_ours">Das ist keine Datei mit BlueOS-Einstellungen.</string>
+    <string name="blueos_backup_confirm">Deine BlueOS-Einstellungen durch die aus der Datei ersetzen (<xliff:g id="from">%1$s</xliff:g>)? Die jetzigen bekommst du nur zurück, wenn du sie vorher in einer Datei speicherst.</string>
+    <string name="blueos_backup_replace">Ersetzen</string>
+    <string name="blueos_cat_gestures_title">BlueOS-Gesten &amp; Fenster</string>
+    <string name="blueos_cat_gestures_summary">Schwebende Fenster, Seitenleiste und drei Schnellaktionen bei langer Zurück-Geste</string>
+    <string name="blueos_cat_gestures_keywords">kleines fenster, schwebendes fenster, seitenleiste, zurück-geste, drei aktionen, randgeste</string>
+    <string name="blueos_cat_island_summary">Anzeige rund um die Kamera für Anrufe, Musik, Timer und Bildschirmaufnahme</string>
+    <string name="blueos_cat_island_keywords">dynamic island, insel, anrufe, musik, timer, bildschirmaufnahme, schließen</string>
+    <string name="blueos_cat_display_colors_title">Farben &amp; Palette</string>
+    <string name="blueos_cat_display_colors_summary">Farben von Widgets, Symbolen, Uhr, Beschriftung und Always-on-Display, Lesbarkeit</string>
+    <string name="blueos_cat_display_colors_keywords">farben, palette, beschriftung, app-namen, widgets, symbole, halo, aod</string>
+    <string name="blueos_cat_display_motion_title">Sensoren &amp; Handybewegung</string>
+    <string name="blueos_cat_display_motion_summary">Neigungseffekt, Trägheit und Reaktionen auf Fallen und Schütteln</string>
+    <string name="blueos_cat_display_motion_keywords">bewegung, neigen, trägheit, schütteln, fallen, sensoren</string>
+    <string name="blueos_hub_summary">Aussehen, Charaktere, Assistent, Dynamic Island, Gesten &amp; Sicherung</string>
+    <string name="blueos_hub_cat_appearance">Aussehen &amp; Bildschirme</string>
+    <string name="blueos_hub_cat_island">Dynamic Island &amp; Benachrichtigungen</string>
+    <string name="blueos_hub_cat_interface">Bedienung, Gesten &amp; Fenster</string>
+    <string name="blueos_hub_cat_characters">Charaktere &amp; Assistent</string>
+    <string name="blueos_hub_cat_gestures">Gesten, Fenster &amp; Animationen</string>
+    <string name="blueos_hub_cat_system">System &amp; Dateien</string>
+    <string name="blueos_cat_lock_clock_title">Sperrbildschirm &amp; Uhr</string>
+    <string name="blueos_cat_lock_clock_summary">Zifferngröße, lebendiger Halo, Pulsieren zur Musik und Texte</string>
+    <string name="blueos_cat_lock_clock_keywords">uhr, halo, sperrbildschirm, uhrgröße, takt</string>
+    <string name="blueos_cat_home_title">Startbildschirm: Widgets, Symbole &amp; Ordner</string>
+    <string name="blueos_cat_home_summary">Kartenmaterial &amp; Unschärfe, runde Symbole, Ordner und lebendige Widgets</string>
+    <string name="blueos_cat_home_keywords">widgets, karten, symbole, ordner, abrunden, lebendige widgets</string>
+    <string name="blueos_cat_wallpaper_fx_title">Hintergrund &amp; Live-Effekte</string>
+    <string name="blueos_cat_wallpaper_fx_summary">Unschärfe, Abdunkeln, Scrollen, Equalizer, Wetter und Wackeleffekt</string>
+    <string name="blueos_cat_wallpaper_fx_keywords">hintergrund, unschärfe, abdunkeln, scrollen, equalizer, wetter, regen, schnee, wackeln</string>
+    <string name="blueos_cat_assistant_title">BlueOS-Sprachassistent</string>
+    <string name="blueos_cat_assistant_summary">KI-Anbieter, Rollen &amp; Schnellbefehle, Sprachen, System-Prompt und Offline-Sprache</string>
+    <string name="blueos_cat_assistant_keywords">assistent, ki, ai, stimme, openrouter, deepseek, openai, vorlagen, prompt, aktivierung, vosk</string>
+    <string name="blueos_cat_system_ui_title">Systemfenster &amp; Übergänge</string>
+    <string name="blueos_cat_system_ui_summary">Menüs und Lautstärkeregler im Widget-Stil, weiche App-Übergänge</string>
+    <string name="blueos_cat_system_ui_keywords">lautstärke, mixer, kontextmenü, popup, übergänge, animationen</string>
+    <string name="blueos_cat_weather_title">Lebendiges Wetter</string>
+    <string name="blueos_cat_weather_summary">Stadt, Widgets und Regen, Schnee oder Sonne auf dem Hintergrund</string>
+    <string name="blueos_cat_weather_keywords">wetter, regen, schnee, stadt, hintergrund</string>
+    <string name="blueos_cat_jelly_title">Wackeleffekt des Hintergrunds</string>
+    <string name="blueos_cat_jelly_summary">Ausgewählte Stellen des Hintergrunds federn und wackeln bei Berührung und Neigung</string>
+    <string name="blueos_cat_jelly_keywords">wackeln, gelee, jelly, hintergrund, effekte</string>
+    <string name="blueos_cat_arona_title">Charaktere</string>
+    <string name="blueos_cat_arona_summary">Begleitung auf dem Sperrbildschirm, Reaktionen, Antworten und Widget</string>
+    <string name="blueos_cat_arona_keywords">arona, plana, begleitung, charakter, sperrbildschirm, widget</string>
+    <string name="blueos_cat_sound_title">Lautstärke &amp; Stimmen der Charaktere</string>
+    <string name="blueos_cat_sound_summary">Eigene Lautstärke für Charaktere, Ton von Arona, Lobby und Chibis</string>
+    <string name="blueos_cat_sound_keywords">charakterlautstärke, ton, stimme, arona, plana, chibi, lobby</string>
+    <string name="blueos_cat_lobby_title">Lebendige Lobby</string>
+    <string name="blueos_cat_lobby_summary">Wische auf dem Sperrbildschirm nach rechts für eine animierte Memorial-Lobby</string>
+    <string name="blueos_cat_lobby_keywords">lobby, memorial lobby, sperrbildschirm</string>
+    <string name="blueos_cat_chibi_title">3D-Chibis auf dem Startbildschirm</string>
+    <string name="blueos_cat_chibi_summary">Kleine Figuren, die auf deinen Widgets laufen und sitzen</string>
+    <string name="blueos_cat_chibi_keywords">chibi, 3d, startbildschirm, widgets</string>
+    <string name="blueos_cat_assets_summary">Dateien für Arona, Plana, Chibis, Lobbys und Hintergründe importieren oder entfernen</string>
+    <string name="blueos_cat_assets_keywords">charakterdateien, arona, plana, chibi, lobby, dateien</string>
+    <string name="blueos_cat_boot_system_title">Start-Finale</string>
+    <string name="blueos_cat_boot_system_summary">Schlussanimation mit Arona oder Plana nach dem Systemstart</string>
+    <string name="blueos_cat_boot_system_keywords">start-finale, startanimation, arona, plana</string>
+    <string name="blueos_assets_k_speech">Sprachmodell</string>
+    <string name="blueos_assets_speech">Sprachmodelle: <xliff:g id="count" example="2">%d</xliff:g></string>
+    <string name="blueos_assets_search_hint">Nach Namen suchen …</string>
+    <string name="blueos_assets_empty_search">Nichts gefunden</string>
+    <string name="blueos_assets_cat_all">Alle</string>
+    <string name="blueos_assets_cat_chars">Charaktere</string>
+    <string name="blueos_assets_cat_sounds">Töne</string>
+    <string name="blueos_assets_cat_boot">Start-Finale</string>
+    <string name="blueos_assets_cat_wallpapers">Hintergründe</string>
+    <string name="blueos_assets_cat_speech">Sprache</string>
+    <string name="blueos_assets_cat_lobby">Lobbys</string>
+    <string name="blueos_assets_sort_type">Nach Art</string>
+    <string name="blueos_assets_sort_size">Nach Größe</string>
+    <string name="blueos_assets_sort_new">Neue zuerst</string>
+    <string name="blueos_assets_sort_selected">Ausgewählte</string>
+    <string name="blueos_assets_pick_shown">Gezeigt: <xliff:g id="shown" example="20">%1$d</xliff:g> · Ausgewählt: <xliff:g id="picked" example="4">%2$d</xliff:g> von <xliff:g id="total" example="574">%3$d</xliff:g></string>
+</resources>

@@ -1,0 +1,148 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: BlueOS <blueos@localhost>
+Date: Tue, 29 Dec 2026 08:52:19 +0000
+Subject: [PATCH] BlueOS: Launcher3: German for the assistant and its voice
+ commands
+
+---
+ .../android/launcher3/blueos/BlueOSChibiLayer.kt   |  2 +-
+ .../blueos/conversation/AssistantConfig.kt         | 14 ++++++++++++--
+ .../launcher3/blueos/conversation/WakePhrase.kt    | 14 ++++++++++----
+ 3 files changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
+index b2d4c2c..1d27159 100644
+--- a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
++++ b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
+@@ -246,7 +246,7 @@ class BlueOSChibiLayer(private val launcher: Launcher, private val dragLayer: Dr
+         stay = K.on(cr, K.CHIBI_STAY)
+         travel = K.on(cr, K.CHIBI_TRAVEL)
+         K.int(cr, K.CHIBI_HOME).let { if (it != home) { home = it; chibis.forEach { c -> c.placed = false } } }
+-        lang = K.string(cr, K.CHIBI_LANG, "ru")
++        lang = K.string(cr, K.CHIBI_LANG, K.defaultChibiLang())
+         toss = K.on(cr, K.CHIBI_TOSS)
+         follow = K.on(cr, K.BUBBLE_FOLLOW)
+         chibis.forEach { it.fit(sizeDp) }
+diff --git a/src/com/android/launcher3/blueos/conversation/AssistantConfig.kt b/src/com/android/launcher3/blueos/conversation/AssistantConfig.kt
+index 3e05dce..dd310cf 100644
+--- a/src/com/android/launcher3/blueos/conversation/AssistantConfig.kt
++++ b/src/com/android/launcher3/blueos/conversation/AssistantConfig.kt
+@@ -40,12 +40,13 @@ internal enum class AssistantLang(
+     KO("ko", "한국어", "ko-KR", "ko", "ko", "KR", "vosk-model-small-ko-0.22.zip", 82),
+     JA("ja", "日本語", "ja-JP", "ja", "ja", "JP", "vosk-model-small-ja-0.22.zip", 48),
+     HI("hi", "हिन्दी", "hi-IN", "hi", "hi", "IN", "vosk-model-small-hi-0.22.zip", 42),
+-    ES("es", "Español", "es-ES", "es", "es", "ES", "vosk-model-small-es-0.42.zip", 39);
++    ES("es", "Español", "es-ES", "es", "es", "ES", "vosk-model-small-es-0.42.zip", 39),
++    DE("de", "Deutsch", "de-DE", "de", "de", "DE", "vosk-model-small-de-0.15.zip", 45);
+ 
+     val locale: Locale get() = if (bcp47.isEmpty()) Locale.getDefault() else Locale.forLanguageTag(bcp47)
+ 
+     companion object {
+-        val concrete: List<AssistantLang> = listOf(RU, EN, ZH, KO, JA, HI, ES)
++        val concrete: List<AssistantLang> = listOf(RU, EN, ZH, KO, JA, HI, ES, DE)
+ 
+         fun fromCode(raw: String?): AssistantLang {
+             val clean = raw?.trim()?.lowercase(Locale.ROOT).orEmpty()
+@@ -205,6 +206,13 @@ internal object AssistantPrefs {
+             QuickPromptTemplate("news", "Noticias", "Busca las noticias principales de hoy"),
+             QuickPromptTemplate("remind", "Recordatorio", "Recuérdame en 30 minutos revisar mis pendientes"),
+         )
++        AssistantLang.DE -> listOf(
++            QuickPromptTemplate("agenda", "Heute", "Welche Termine habe ich heute im Kalender?"),
++            QuickPromptTemplate("timer5", "Timer 5 Min.", "Stell einen Timer auf 5 Minuten"),
++            QuickPromptTemplate("battery", "Akku", "Wie voll sind der Akku vom Handy und von den Kopfhörern?"),
++            QuickPromptTemplate("news", "Nachrichten", "Such die wichtigsten Nachrichten von heute"),
++            QuickPromptTemplate("remind", "Erinnerung", "Erinnere mich in 30 Minuten an meine Aufgaben"),
++        )
+         else -> listOf(
+             QuickPromptTemplate("agenda", "Today's agenda", "What events are on my calendar today?"),
+             QuickPromptTemplate("timer5", "5 min timer", "Set a timer for 5 minutes"),
+@@ -265,6 +273,7 @@ internal object AssistantPrefs {
+             AssistantLang.JA -> "Japanese (日本語)"
+             AssistantLang.HI -> "Hindi (हिन्दी)"
+             AssistantLang.ES -> "Spanish (Español)"
++            AssistantLang.DE -> "German (Deutsch)"
+             AssistantLang.AUTO -> "the user's language"
+         }
+         val defaultTitle = when (lang) {
+@@ -365,6 +374,7 @@ internal object AssistantPrefs {
+                 AssistantLang.JA -> "Japanese"
+                 AssistantLang.HI -> "Hindi"
+                 AssistantLang.ES -> "Spanish"
++                AssistantLang.DE -> "German"
+                 AssistantLang.AUTO -> "the user's language"
+             }
+             "\nRespond in $langName."
+diff --git a/src/com/android/launcher3/blueos/conversation/WakePhrase.kt b/src/com/android/launcher3/blueos/conversation/WakePhrase.kt
+index 5ca9aba..afaf538 100644
+--- a/src/com/android/launcher3/blueos/conversation/WakePhrase.kt
++++ b/src/com/android/launcher3/blueos/conversation/WakePhrase.kt
+@@ -6,11 +6,11 @@ import java.util.Locale
+ 
+ internal data class WakePhrase(val character: Character, val message: String) {
+     companion object {
+-        // Base activation prefixes across RU, EN, ZH, KO, JA, HI, ES.
++        // Base activation prefixes across RU, EN, ZH, KO, JA, HI, ES, DE.
+         private const val BASE_PREFIX =
+             "(?:окей|окэй|оке|о\\s+кей|okay|ok|オーケー|オッケー|오케이|好的|ओके)"
+ 
+-        // Additional optional conversational prefixes across all 7 languages.
++        // Additional optional conversational prefixes across all 8 languages.
+         private const val EXTRA_PREFIX =
+             "(?:привет|хей|хэй|эй|слушай|проснись|" +
+                 "hey|hi|hello|listen|wake\\s+up|" +
+@@ -18,6 +18,7 @@ internal data class WakePhrase(val character: Character, val message: String) {
+                 "헤이|안녕|야|저기|이봐|" +
+                 "嘿|你好|嗨|喂|小|" +
+                 "oye|hola|escucha|despierta|" +
++                "hallo|hör\\s+zu|hör\\s+mal|wach\\s+auf|guten\\s+morgen|" +
+                 "हे|हेलो|हैलो|सुनो|नमस्ते)"
+ 
+         private const val ARONA_NAMES =
+@@ -74,6 +75,8 @@ internal data class WakePhrase(val character: Character, val message: String) {
+                 else "“ओके अरोना”, “ओके प्लाना”, “ओके ब्लूचान”"
+             AssistantLang.ES -> if (includeExtra) "«OK Arona», «Hola Blue-chan», «Oye Plana»"
+                 else "«OK Arona», «OK Plana», «OK Blue-chan»"
++            AssistantLang.DE -> if (includeExtra) "„OK Arona“, „Hallo Blue-chan“, „Hör zu, Plana“"
++                else "„OK Arona“, „OK Plana“, „OK Blue-chan“"
+             else -> if (includeExtra) "“OK Arona”, “Hey Blue-chan”, “Hi Plana”"
+                 else "“OK Arona”, “OK Plana”, “OK Blue-chan”"
+         }
+@@ -139,15 +142,16 @@ internal data class WakePhrase(val character: Character, val message: String) {
+ 
+ internal object StopPhrase {
+     private val pattern = Regex(
+-        "^(?:(?:окей|окэй|okay|ok|ну|спасибо|пожалуйста|арона|рона|плана|блю[\\s\\-]*тян|блю[\\s\\-]*чан|arona|plana|blue[\\s\\-]*chan|please|thanks|アロナ|プラナ|아로나|프라나|阿罗娜|普拉娜)[,!.?:—。、，！？\\s]+)*" +
++        "^(?:(?:окей|окэй|okay|ok|ну|спасибо|пожалуйста|арона|рона|плана|блю[\\s\\-]*тян|блю[\\s\\-]*чан|arona|plana|blue[\\s\\-]*chan|please|thanks|bitte|danke|アロナ|プラナ|아로나|프라나|阿罗娜|普拉娜)[,!.?:—。、，！？\\s]+)*" +
+             "(?:стоп|хватит|достаточно|закончим|закончи|закончить|до\\s+свидания|отбой|замолчи|прекрати|остановись|выключись|стоп\\s+разговор|закончи\\s+разговор|хватит\\s+болтать|" +
+             "stop|enough|goodbye|bye|end\\s+conversation|quit|shut\\s+up|cancel|" +
+             "ストップ|やめて|終わり|おわり|さようなら|バイバイ|" +
+             "그만|멈춰|종료|잘\\s*가|바이|" +
+             "停止|停下|结束|再见|拜拜|算了|" +
+             "para|basta|adiós|adios|terminar|detente|" +
++            "stopp|halt|es\\s+reicht|genug|tschüss|tschüß|auf\\s+wiedersehen|gespräch\\s+beenden|beende\\s+das\\s+gespräch|sei\\s+still|hör\\s+auf|" +
+             "रुको|बस|बंद\\s+करो|अलविदा)" +
+-            "(?:[,!.?:—。、，！？\\s]+(?:арона|рона|плана|блю[\\s\\-]*тян|блю[\\s\\-]*чан|arona|plana|blue[\\s\\-]*chan|пожалуйста|спасибо|разговор|please|thanks|アロナ|プラナ|아로나|프라나|阿罗娜|普拉娜))*$",
++            "(?:[,!.?:—。、，！？\\s]+(?:арона|рона|плана|блю[\\s\\-]*тян|блю[\\s\\-]*чан|arona|plana|blue[\\s\\-]*chan|пожалуйста|спасибо|разговор|please|thanks|bitte|danke|アロナ|プラナ|아로나|프라나|阿罗娜|普拉娜))*$",
+         RegexOption.IGNORE_CASE,
+     )
+ 
+@@ -166,6 +170,7 @@ internal object ConfirmPhrase {
+             "네|예|응|좋아|확인|진행해|" +
+             "是|是的|好|好的|确认|可以|行|" +
+             "sí|si|vale|claro|confirmar|adelante|hazlo|" +
++            "ja(?:[ ,]+(?:bitte|gerne?|mach\\s+das|stell\\s+ihn|genau))?|jo|jawohl|klar|genau|gerne?|bestätigen|mach\\s+das|in\\s+ordnung|passt|" +
+             "हाँ|हां|जी|ठीक\\s+है|पुष्टि|कर\\s+दो)[.!。！]?$",
+         RegexOption.IGNORE_CASE,
+     )
+@@ -177,6 +182,7 @@ internal object ConfirmPhrase {
+             "아니|아니요|취소|하지\\s*마|" +
+             "不|不要|取消|算了|" +
+             "no|cancelar|olvídalo|dejalo|" +
++            "nein(?:[ ,]+(?:danke|nicht|lass\\s+es))?|nee|nö|abbrechen|lass\\s+es|lieber\\s+nicht|doch\\s+nicht|" +
+             "नहीं|ना|रद्द\\s+करो|मत\\s+करो)[.!。！]?$",
+         RegexOption.IGNORE_CASE,
+     )
+-- 
+2.43.0
+

@@ -17,4 +17,6 @@
   <extend-project name="LineageOS/android_vendor_lineage" path="vendor/lineage" revision="a0465dc2d15a12d6aa39242cf5ff33a977cf27cc" />
   <extend-project name="LineageOS/android_frameworks_libs_systemui" path="frameworks/libs/systemui" revision="0e181d3d5dd8456ee158d9ac8725d9cd59fecd28" />
   <extend-project name="LineageOS/android_build_soong" path="build/soong" revision="e25cd8c9937ec7a739a209a310986064d4785dce" />
+  <!-- Not patched, but LineageParts above needs it: later revisions have no TRUST_INTERFACE_HINTED any more -->
+  <extend-project name="LineageOS/android_lineage-sdk" path="lineage-sdk" revision="501bc2129ccd4091a0c65545212ec857ef38d722" />
 </manifest>

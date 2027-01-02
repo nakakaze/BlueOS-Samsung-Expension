@@ -17,6 +17,10 @@ So a "port" is usually one of these:
    part from 24.0, and port what is missing from related devices. That is how the Galaxy S20 FE was done:
    [ports/r8q](../ports/r8q/README.md).
 
+An example of the first case is the Galaxy S20 Exynos (not tested on a phone yet): only the screen density needed a
+change, [ports/x1s](../ports/x1s/README.md). For a phone that is too old for Android 17 there is BlueOS Lite on Android
+13, for example the Galaxy S6: [ports/zeroflte](../ports/zeroflte/README.md).
+
 ## What to check on a different screen
 Everything below was tuned and measured on a Pixel 6a (1080×2400, 420 dpi, a 4×5 home screen grid).
 - **The grid and the default layout.** The launcher patch makes `4_by_5` the default grid, and the layout of a fresh

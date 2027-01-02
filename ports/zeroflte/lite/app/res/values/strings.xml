@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BlueOS Lite</string>
+    <string name="wallpaper_name" translatable="false">Blue-chan</string>
+    <string name="credit" translatable="false">Based on BlueOS by m89wppy, github.com/m89wppy/BlueOS</string>
+    <string name="wallpaper_description">She breathes, blinks and looks at your finger. Pat her on the head!</string>
+</resources>

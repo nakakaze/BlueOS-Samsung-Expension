@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     German: only texts that differ from the English ones. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="blueos_welcome_title">Willkommen, Sensei</string>
+    <string name="blueos_welcome_language_description">Sprache: <xliff:g id="language" example="English (United States)">%1$s</xliff:g></string>
+</resources>

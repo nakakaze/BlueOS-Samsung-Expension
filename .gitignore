@@ -1,2 +1,10 @@
 __pycache__/
 media/bootanimation/preview.mp4
+# The game's files and apps that may have them inside: never in this public repository
+*.glb
+*.apk
+*.aab
+lines.json
+
+# ports/app/build.sh
+/out-app/

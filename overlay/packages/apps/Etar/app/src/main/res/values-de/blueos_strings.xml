@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+     German: only texts that differ from the English ones. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="blueos_date_widget">Datum und Kalender</string>
+    <string name="blueos_date_widget_description">Das heutige Datum und die nächsten Termine; größer gezogen zeigt es den Monat</string>
+    <string name="blueos_date_widget_no_events">Keine anstehenden Termine</string>
+    <string name="blueos_date_widget_no_events_short">Keine Termine</string>
+    <string name="blueos_date_widget_no_access_short">Kalender öffnen</string>
+    <string name="blueos_date_widget_no_access">Öffne den Kalender, um deine Termine zu sehen</string>
+    <string name="blueos_date_widget_prev">Voriger Monat</string>
+    <string name="blueos_date_widget_next">Nächster Monat</string>
+    <string name="blueos_date_widget_tomorrow">Morgen, <xliff:g id="time" example="10:00">%1$s</xliff:g></string>
+    <string name="blueos_countdown_widget">Countdown</string>
+    <string name="blueos_countdown_widget_description">Tage bis zu einem Datum deiner Wahl</string>
+    <string name="blueos_countdown_title_hint">Worauf wartest du?</string>
+    <string name="blueos_countdown_yearly">Jedes Jahr</string>
+    <string name="blueos_countdown_done">Fertig</string>
+    <string name="blueos_countdown_today">Heute</string>
+    <plurals name="blueos_countdown_days_until">
+        <item quantity="one">Tag · <xliff:g id="date" example="6 Nov">%1$s</xliff:g></item>
+        <item quantity="other">Tage · <xliff:g id="date" example="6 Nov">%1$s</xliff:g></item>
+    </plurals>
+    <plurals name="blueos_countdown_days_since">
+        <item quantity="one">Tag her · <xliff:g id="date" example="6 Nov">%1$s</xliff:g></item>
+        <item quantity="other">Tage her · <xliff:g id="date" example="6 Nov">%1$s</xliff:g></item>
+    </plurals>
+    <string name="blueos_calendar_widget">Monatskalender</string>
+    <string name="blueos_calendar_widget_description">Der Monat, das heutige Datum und die nächsten Termine; verkleinert bleibt nur das Datum</string>
+    <string name="blueos_cal_preview_month">November</string>
+    <string name="blueos_cal_preview_wd0">Mo</string>
+    <string name="blueos_cal_preview_wd1">Di</string>
+    <string name="blueos_cal_preview_wd2">Mi</string>
+    <string name="blueos_cal_preview_wd3">Do</string>
+    <string name="blueos_cal_preview_wd4">Fr</string>
+    <string name="blueos_cal_preview_wd5">Sa</string>
+    <string name="blueos_cal_preview_wd6">So</string>
+</resources>
